@@ -1,0 +1,1820 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Castello Gulich, Poreč</title>
+<meta name="description" content="An eighteenth-century stone house above Poreč. Twelve rooms, a walled garden, breakfast under the pergola, free parking.">
+<meta name="theme-color" content="#14170F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EFECE4" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 56%27%3E%3Cpath fill=%27%23C7A469%27 fill-rule=%27evenodd%27 d=%27M6 54V18h3.5v4h1.75v-4h3.5v4h1.75v-4H20v36ZM44 54V18h3.5v4h1.75v-4h3.5v4h1.75v-4H58v36ZM22 54V8h5v4h2.5V8h5v4H37V8h5v46ZM28 54V41a4 4 0 0 1 8 0v13ZM10 29h5v6h-5ZM49 29h5v6h-5ZM30 20h4v5h-4Z%27/%3E%3C/svg%3E">
+<link rel="canonical" href="https://castellogulich.hr/">
+<link rel="alternate" hreflang="en" href="https://castellogulich.hr/?lang=en">
+<link rel="alternate" hreflang="hr" href="https://castellogulich.hr/?lang=hr">
+<link rel="alternate" hreflang="de" href="https://castellogulich.hr/?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://castellogulich.hr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Castello Gulich">
+<meta property="og:title" content="Castello Gulich, Poreč">
+<meta property="og:description" content="An eighteenth-century stone house above Poreč. Twelve rooms, a walled garden, breakfast under the pergola.">
+<meta property="og:image" content="https://castellogulich.hr/assets/img/porec-1280.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/eb-garamond-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="image" fetchpriority="high"
+      imagesrcset="assets/img/porec-640.avif 640w, assets/img/porec-1280.avif 1280w, assets/img/porec-1920.avif 1920w"
+      imagesizes="100vw" href="assets/img/porec-1280.avif" type="image/avif">
+
+<style>
+/* ---------------------------------------------------------------------------
+   Castello Gulich, Poreč
+   Single-file landing page. No framework, no build step for the markup.
+   Palette and mark are taken from the property's own printed collateral:
+   a gold castle keep over a serif wordmark. One accent, one radius, one theme
+   per view (dark by default, light under prefers-color-scheme).
+--------------------------------------------------------------------------- */
+
+@font-face{font-family:'EB Garamond';src:url(assets/fonts/eb-garamond-latin.woff2) format('woff2');font-weight:400 600;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'EB Garamond';src:url(assets/fonts/eb-garamond-latin-ext.woff2) format('woff2');font-weight:400 600;font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';src:url(assets/fonts/archivo-latin.woff2) format('woff2');font-weight:400 600;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';src:url(assets/fonts/archivo-latin-ext.woff2) format('woff2');font-weight:400 600;font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* --- tokens --------------------------------------------------------------- */
+:root{
+  color-scheme:dark;
+  --bg:#14170F; --surface:#1D2118; --surface-2:#262B21; --line:#333A2B;
+  --fg:#EDEAE1; --fg-muted:#A2A697;
+  --accent:#C7A469; --accent-hi:#DCBC85; --on-accent:#14170F;
+  --focus:#DCBC85;
+  --scrim:20 23 15;
+  --r:2px;
+  --serif:'EB Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:clamp(1.25rem,5vw,4rem);
+  --gap-sec:clamp(3.75rem,7.5vw,6.5rem);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --nav-h:64px;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    color-scheme:light;
+    --bg:#EFECE4; --surface:#E6E2D7; --surface-2:#DCD7C9; --line:#C8C2B1;
+    --fg:#1A1E14; --fg-muted:#575C4B;
+    --accent:#7E6231; --accent-hi:#5E4922; --on-accent:#FCFBF7;
+    --focus:#5E4922;
+    --scrim:20 23 15;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:400 clamp(1rem,.96rem + .18vw,1.0625rem)/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+p{margin:0}
+:where(a,button,input,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--focus);outline-offset:3px;border-radius:var(--r);
+}
+.wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:var(--on-accent);padding:.75rem 1.25rem;border-radius:var(--r)}
+.skip:focus{left:.75rem;top:.75rem}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* --- reveal --------------------------------------------------------------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* --- brand mark ----------------------------------------------------------- */
+.mark{display:block;width:auto;fill:currentColor}
+.lockup{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--fg)}
+.lockup .mark{height:26px;color:var(--accent);flex:none}
+.lockup__type{display:flex;flex-direction:column;line-height:1}
+.lockup__a{font-family:var(--serif);font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--fg-muted)}
+.lockup__b{font-family:var(--serif);font-size:1.18rem;letter-spacing:.13em;text-transform:uppercase;margin-top:.18em}
+
+/* --- nav ------------------------------------------------------------------ */
+.nav{position:fixed;inset:0 0 auto;z-index:50;isolation:isolate;height:var(--nav-h);display:flex;align-items:center;
+  transition:background .35s var(--ease),border-color .35s var(--ease),backdrop-filter .35s var(--ease);
+  border-bottom:1px solid transparent}
+.nav.is-hero::before{content:"";position:absolute;inset:0 0 -44px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgb(var(--scrim)/.70),rgb(var(--scrim)/0))}
+.nav.is-solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px) saturate(140%);border-bottom-color:var(--line)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;width:100%}
+.nav.is-hero .lockup{color:#EDEAE1}
+.nav.is-hero .lockup__a{color:#C9CBBE}
+.nav.is-hero .nav__link{color:#F2F0E8}
+.nav__right{display:flex;align-items:center;gap:clamp(.9rem,1.6vw,1.6rem)}
+.nav__links{display:flex;align-items:center;gap:clamp(.9rem,1.6vw,1.6rem);list-style:none;margin:0;padding:0;white-space:nowrap}
+.nav__link{font-size:.875rem;text-decoration:none;color:var(--fg);opacity:.85;transition:opacity .2s,color .2s}
+.nav__link:hover{opacity:1;color:var(--accent-hi)}
+.langs{display:flex;gap:2px;background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--line);border-radius:var(--r);padding:2px}
+.lang{border:0;background:transparent;color:var(--fg);opacity:.6;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.32rem .5rem;border-radius:var(--r);cursor:pointer;transition:background .2s,opacity .2s}
+.lang:hover{opacity:1}
+.lang[aria-current="true"]{background:var(--accent);color:var(--on-accent);opacity:1;font-weight:600}
+.nav.is-hero .langs{background:rgb(var(--scrim)/.42);border-color:rgb(255 255 255/.22)}
+.nav.is-hero .lang{color:#EDEAE1}
+.nav.is-hero .lang[aria-current="true"]{color:var(--on-accent);background:var(--accent)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;white-space:nowrap;
+  border:1px solid transparent;border-radius:var(--r);cursor:pointer;text-decoration:none;
+  font-size:.875rem;font-weight:600;letter-spacing:.02em;padding:.7rem 1.35rem;
+  transition:background .2s,color .2s,border-color .2s,transform .08s}
+.btn:active{transform:translateY(1px)}
+.btn--gold{background:var(--accent);color:var(--on-accent)}
+.btn--gold:hover{background:var(--accent-hi)}
+.btn--ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--accent);color:var(--accent-hi)}
+.btn--onphoto{background:rgb(var(--scrim)/.5);color:#F2F0E8;border-color:rgb(255 255 255/.4);backdrop-filter:blur(6px)}
+.btn--onphoto:hover{background:rgb(var(--scrim)/.72);border-color:#EDEAE1}
+.btn--lg{padding:.95rem 1.9rem;font-size:.95rem}
+
+.burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:transparent;border:1px solid var(--line);border-radius:var(--r);cursor:pointer}
+.burger span{display:block;width:18px;height:1.5px;background:currentColor;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:currentColor}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.nav.is-hero .burger{color:#EDEAE1;border-color:rgb(255 255 255/.32)}
+
+.sheet{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column;padding:var(--pad)}
+.sheet[open]{display:flex}
+.sheet__top{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);margin-bottom:2rem}
+.sheet__close{width:44px;height:44px;background:transparent;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;font-size:1.4rem;line-height:1}
+.sheet__links{list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
+.sheet__links a{display:block;padding:.9rem 0;font-family:var(--serif);font-size:1.85rem;text-decoration:none;border-bottom:1px solid var(--line)}
+.sheet__foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:2rem}
+
+/* --- hero ----------------------------------------------------------------- */
+.hero{position:relative;min-height:100dvh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.hero__media{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero__zoom{width:100%;height:100%;animation:heroIn 1.8s var(--ease) both}
+.hero__img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+@keyframes heroIn{from{transform:scale(1.05);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes heroPan{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.16) translateY(4%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgb(var(--scrim)/.62) 0%,rgb(var(--scrim)/.20) 30%,rgb(var(--scrim)/.46) 56%,rgb(var(--scrim)/.80) 78%,rgb(var(--scrim)/.94) 100%)}
+#navSentinel{position:absolute;top:50%;left:0;width:1px;height:1px}
+.hero__in{width:100%;max-width:1360px;margin-inline:auto;padding:calc(var(--nav-h) + 5rem) var(--pad) clamp(5.5rem,12vh,8rem)}
+.hero__copy{max-width:100%}
+.hero h1{color:#F4F2EA;font-size:clamp(1.75rem,7.6vw,5.1rem);line-height:1.04;letter-spacing:-.02em;
+  text-shadow:0 2px 30px rgb(var(--scrim)/.55)}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln > span{display:block;transform:translateY(102%);animation:lineUp .95s var(--ease) both}
+.hero h1 .ln:nth-child(1) > span{animation-delay:.18s}
+.hero h1 .ln:nth-child(2) > span{animation-delay:.30s}
+@keyframes lineUp{to{transform:none}}
+.hero__sub{margin-top:1.5rem;max-width:46ch;color:#E6E4DA;font-size:clamp(1rem,.95rem + .3vw,1.15rem);
+  text-shadow:0 1px 16px rgb(var(--scrim)/.7);opacity:0;animation:fadeUp .9s var(--ease) .5s both}
+.hero__cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.25rem;opacity:0;animation:fadeUp .9s var(--ease) .66s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero__img{animation:heroPan linear both;animation-timeline:scroll(root block);animation-range:0 100vh}
+  }
+}
+
+/* --- booking bar ---------------------------------------------------------- */
+.booking{position:relative;z-index:20;margin-top:clamp(-5rem,-6vw,-3rem)}
+.booking__card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 24px 60px rgb(var(--scrim)/.45);padding:clamp(1rem,2vw,1.5rem)}
+.booking__grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:1rem;align-items:end}
+.field{display:flex;flex-direction:column;gap:.4rem;min-width:0;position:relative}
+.field > label,.field > .lbl{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--fg-muted);font-weight:600}
+.picker{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--r);color:var(--fg);
+  padding:.8rem .9rem;cursor:pointer;text-align:left;font-size:.95rem;transition:border-color .2s}
+.picker:hover{border-color:var(--accent)}
+.picker[aria-expanded="true"]{border-color:var(--accent)}
+.picker__val{font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.picker__val[data-empty="true"]{color:var(--fg-muted)}
+.picker__ico{flex:none;width:15px;height:15px;fill:none;stroke:var(--fg-muted);stroke-width:1.6}
+.field__err{display:none;font-size:.78rem;color:var(--accent-hi);font-weight:600}
+.field.has-error .picker{border-color:var(--accent-hi)}
+.field.has-error .field__err{display:block}
+.booking__note{margin-top:.9rem;font-size:.78rem;color:var(--fg-muted)}
+
+.pop{position:absolute;top:calc(100% + .5rem);left:0;z-index:40;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 60px rgb(var(--scrim)/.55);
+  padding:1rem;display:none}
+.pop[data-open="true"]{display:block}
+.cal{display:flex;gap:1.75rem}
+.cal__m{min-width:246px}
+.cal__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.cal__title{font-family:var(--serif);font-size:1.15rem;text-transform:capitalize}
+.cal__nav{width:32px;height:32px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);
+  border-radius:var(--r);cursor:pointer}
+.cal__nav:hover:not(:disabled){border-color:var(--accent);color:var(--accent-hi)}
+.cal__nav:disabled{opacity:.3;cursor:not-allowed}
+.cal__dow,.cal__grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal__dow span{text-align:center;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);padding-bottom:.35rem}
+.day{position:relative;aspect-ratio:1;display:grid;place-items:center;background:transparent;border:0;
+  color:var(--fg);font-size:.85rem;font-variant-numeric:tabular-nums;cursor:pointer;border-radius:var(--r)}
+.day:hover:not(:disabled){background:var(--surface-2)}
+.day:disabled{color:color-mix(in srgb,var(--fg-muted) 55%,transparent);cursor:not-allowed}
+.day[data-in="true"]{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.day[data-edge="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.day[data-empty="true"]{visibility:hidden}
+.pop__foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.pop__hint{font-size:.8rem;color:var(--fg-muted)}
+.linkish{background:none;border:0;padding:0;cursor:pointer;font-size:.8rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+.pop--right{left:auto;right:0}
+.optlist{list-style:none;margin:0;padding:0;display:grid;gap:2px;min-width:min(74vw,270px)}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:var(--r);padding:.6rem .7rem;cursor:pointer;transition:background .2s,border-color .2s}
+.opt:hover{background:var(--surface-2)}
+.opt[aria-checked="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.opt__t{font-size:.95rem}
+.opt__s{font-size:.78rem;color:var(--fg-muted);font-variant-numeric:tabular-nums}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 0}
+.stepper + .stepper{border-top:1px solid var(--line)}
+.stepper__lbl{font-size:.9rem}
+.stepper__ctl{display:flex;align-items:center;gap:.6rem}
+.stepper__btn{width:30px;height:30px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);
+  border-radius:var(--r);cursor:pointer;font-size:1rem;line-height:1}
+.stepper__btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent-hi)}
+.stepper__btn:disabled{opacity:.3;cursor:not-allowed}
+.stepper__n{min-width:1.5rem;text-align:center;font-variant-numeric:tabular-nums}
+
+/* --- section furniture ---------------------------------------------------- */
+.sec{padding-block:var(--gap-sec)}
+.sec h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08}
+.lead{margin-top:1.25rem;max-width:58ch;color:var(--fg-muted);font-size:clamp(1rem,.97rem + .2vw,1.1rem)}
+
+/* --- about ---------------------------------------------------------------- */
+.about__grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.about__kicker{font-family:var(--serif);font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--accent);margin-bottom:.45rem}
+.about__body{margin-top:1.4rem;display:grid;gap:1.05rem;max-width:64ch;color:var(--fg-muted)}
+.about__pair{margin-top:clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:5fr 7fr;gap:clamp(.7rem,1.4vw,1.1rem);grid-auto-rows:clamp(240px,25vw,400px)}
+.about__pair picture{display:block;height:100%}
+.about__pair img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.about__media{margin-top:-3.5rem}
+.about__media img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.facts{margin-top:clamp(2.5rem,5vw,3.5rem);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem 2rem}
+.fact{border-top:1px solid var(--line);padding-top:.85rem}
+.fact__n{font-family:var(--serif);font-size:1.75rem;line-height:1.1;color:var(--accent)}
+.fact__t{margin-top:.15rem;font-size:.86rem;color:var(--fg-muted)}
+
+/* --- rooms ---------------------------------------------------------------- */
+.rooms__head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.carnav{display:flex;align-items:center;gap:.85rem}
+.carbars{display:flex;gap:5px;width:clamp(48px,7vw,84px)}
+.carbars i{flex:1;height:2px;background:var(--line);border-radius:var(--r);transition:background .3s}
+.carbars i[data-on="true"]{background:var(--accent)}
+.carbtn{width:44px;height:44px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);
+  border-radius:var(--r);cursor:pointer;transition:border-color .2s,color .2s}
+.carbtn:hover:not(:disabled){border-color:var(--accent);color:var(--accent-hi)}
+.carbtn:disabled{opacity:.32;cursor:not-allowed}
+.carbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7}
+
+.rooms__track{margin-top:2.5rem;display:flex;gap:clamp(1rem,2.5vw,2rem);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;scrollbar-width:none;padding-bottom:.5rem}
+.rooms__track::-webkit-scrollbar{display:none}
+.rooms__track:focus-visible{outline-offset:6px}
+.room{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1.34fr .66fr;gap:clamp(1.25rem,2.4vw,2rem);align-items:center}
+.gal{position:relative;border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.gal__track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.gal__track::-webkit-scrollbar{display:none}
+.gal__track img{flex:0 0 100%;scroll-snap-align:center;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.gal__arrows{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:.75rem;pointer-events:none}
+.gal__arrows .carbtn,.gal__zoom{pointer-events:auto;background:rgb(var(--scrim)/.5);border-color:rgb(255 255 255/.35);color:#F2F0E8;backdrop-filter:blur(6px)}
+.gal__arrows .carbtn:hover:not(:disabled),.gal__zoom:hover{background:rgb(var(--scrim)/.75);border-color:#EDEAE1;color:#fff}
+.gal__bars{position:absolute;left:.9rem;right:.9rem;bottom:.9rem;display:flex;gap:4px;pointer-events:none}
+.gal__bars i{flex:1;height:2px;background:rgb(255 255 255/.34);border-radius:var(--r);transition:background .3s}
+.gal__bars i[data-on="true"]{background:#F2F0E8}
+.gal__zoom{position:absolute;top:.75rem;right:.75rem;z-index:2}
+.gal__track img{cursor:zoom-in}
+
+/* --- lightbox ------------------------------------------------------------- */
+/* The overlay keeps its own dark ground in both themes, the way a viewer does.
+   The stage shrink-wraps the photo so the caption can sit on the image itself
+   rather than floating somewhere in the viewport. */
+.lb{border:0;padding:0;margin:0;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;
+  background:transparent;overflow:hidden;color:#F4F2EA}
+.lb::backdrop{background:rgb(16 18 12/.95);backdrop-filter:blur(10px)}
+.lb__in{width:100%;height:100%;display:grid;place-items:center;padding:clamp(3.25rem,7vw,4.5rem) clamp(.75rem,4vw,4.5rem)}
+.lb__stage{position:relative;margin:0;line-height:0;max-width:100%}
+.lb__img{display:block;max-width:100%;max-height:calc(100dvh - clamp(6.5rem,14vw,9rem));width:auto;height:auto;border-radius:var(--r)}
+.lb__cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(1rem,2.4vw,1.9rem);text-align:left;
+  border-radius:0 0 var(--r) var(--r);line-height:1.45;
+  background:linear-gradient(180deg,rgb(16 18 12/0),rgb(16 18 12/.55) 42%,rgb(16 18 12/.9))}
+.lb__t{display:block;font-family:var(--serif);font-size:clamp(1.15rem,2.1vw,1.75rem);color:#F4F2EA}
+.lb__s{display:block;margin-top:.15rem;font-size:.85rem;color:#DCDAD0}
+.lb__btn{position:absolute;z-index:3;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;
+  background:rgb(16 18 12/.55);border:1px solid rgb(255 255 255/.28);border-radius:var(--r);color:#F2F0E8;
+  backdrop-filter:blur(6px);transition:background .2s,border-color .2s,opacity .2s}
+.lb__btn:hover:not(:disabled){background:rgb(16 18 12/.85);border-color:#EDEAE1}
+.lb__btn:disabled{opacity:.28;cursor:not-allowed}
+.lb__btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
+.lb__close{top:clamp(.75rem,2vw,1.5rem);right:clamp(.75rem,2vw,1.5rem);font-size:1.5rem;line-height:1}
+.lb__prev{left:clamp(.5rem,2vw,1.5rem);top:50%;transform:translateY(-50%)}
+.lb__next{right:clamp(.5rem,2vw,1.5rem);top:50%;transform:translateY(-50%)}
+.lb__bars{position:absolute;top:clamp(1.4rem,2.6vw,2rem);left:50%;transform:translateX(-50%);
+  width:min(220px,42vw);display:flex;gap:5px;pointer-events:none}
+.lb__bars i{flex:1;height:2px;background:rgb(255 255 255/.3);border-radius:var(--r);transition:background .3s}
+.lb__bars i[data-on="true"]{background:#F2F0E8}
+@media (max-width:560px){
+  /* a phone is too narrow for side arrows without covering the photo */
+  .lb__prev,.lb__next{top:auto;bottom:clamp(1rem,4vw,1.75rem);transform:none}
+  .lb__prev{left:calc(50% - 52px)}
+  .lb__next{right:calc(50% - 52px)}
+  .lb__btn{width:44px;height:44px}
+  .lb__in{padding:clamp(3rem,8vw,3.5rem) .75rem clamp(4.75rem,14vw,5.5rem)}
+}
+
+/* a transparent control that makes a whole photo openable and keyboard reachable */
+.lbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:var(--r);line-height:0}
+.about__pair .lbtn,.about__pair .lbtn picture{height:100%}
+.cell__open{position:absolute;inset:0;z-index:2;background:none;border:0;cursor:zoom-in}
+.cell__txt{z-index:1;pointer-events:none}
+.room__body{display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem}
+.room h3{font-size:clamp(1.5rem,2.4vw,2rem)}
+.room__meta{margin-top:.4rem;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-variant-numeric:tabular-nums}
+.room__txt{margin-top:.9rem;max-width:52ch;color:var(--fg-muted)}
+.amen{margin:1.1rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem .5rem}
+.amen li{font-size:.78rem;color:var(--fg-muted);border:1px solid var(--line);border-radius:var(--r);padding:.28rem .6rem}
+
+/* --- bento ---------------------------------------------------------------- */
+.bento{margin-top:2.75rem;display:grid;grid-template-columns:repeat(4,1fr);
+  grid-template-rows:clamp(180px,20vw,240px) clamp(180px,20vw,240px) clamp(200px,22vw,280px);gap:clamp(.6rem,1vw,1rem)}
+.cell{position:relative;overflow:hidden;border-radius:var(--r);isolation:isolate;background:var(--surface)}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
+  transition:transform .9s var(--ease)}
+.cell::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgb(var(--scrim)/0) 28%,rgb(var(--scrim)/.58) 64%,rgb(var(--scrim)/.92) 100%)}
+.cell:hover img{transform:scale(1.045)}
+.cell__txt{position:absolute;left:0;right:0;bottom:0;padding:clamp(1rem,1.8vw,1.5rem)}
+.cell h3{color:#F4F2EA;font-size:clamp(1.15rem,1.9vw,1.6rem)}
+.cell p{margin-top:.3rem;color:#DBD9CE;font-size:.86rem;max-width:38ch;line-height:1.5}
+.cell--a{grid-area:1/1/3/3}
+.cell--b{grid-area:1/3/2/5}
+.cell--c{grid-area:2/3/3/4}
+.cell--d{grid-area:2/4/3/5}
+.cell--e{grid-area:3/1/4/5}
+
+/* --- reviews -------------------------------------------------------------- */
+.rev{display:grid;grid-template-columns:minmax(150px,180px) 1fr;gap:clamp(1.25rem,2.6vw,2.4rem);align-items:start}
+.rev__score{font-family:var(--serif);font-size:clamp(4rem,10vw,7.5rem);line-height:.9;color:var(--accent);font-variant-numeric:tabular-nums}
+.rev__label{margin-top:.75rem;font-size:.86rem;color:var(--fg-muted);max-width:16ch}
+.rev__link{display:inline-block;margin-top:.9rem;font-size:.82rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.rev__q{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.2vw,1.9rem)}
+.quote{margin:0;padding-left:clamp(1rem,2.2vw,1.9rem);border-left:1px solid var(--line)}
+.rev__q .quote:first-child{padding-left:0;border-left:0}
+.quote blockquote{margin:0;font-family:var(--serif);font-size:clamp(1rem,1.18vw,1.08rem);line-height:1.5}
+.quote figcaption{margin-top:.9rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-muted)}
+
+/* --- closing band --------------------------------------------------------- */
+.close{background:var(--surface);border-block:1px solid var(--line);text-align:center}
+.close .mark{height:56px;color:var(--accent);margin:0 auto 1.75rem}
+.close h2{font-size:clamp(2.1rem,5vw,3.4rem)}
+.close p{margin-top:1rem;color:var(--fg-muted)}
+.close .btn{margin-top:2.25rem}
+
+/* --- footer --------------------------------------------------------------- */
+.foot{padding-block:clamp(3rem,6vw,4.5rem)}
+.foot__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
+.foot h3{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--fg-muted);font-family:var(--sans);font-weight:600}
+.foot ul{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.5rem;font-size:.9rem;color:var(--fg-muted)}
+.foot a{color:var(--fg-muted);text-decoration:none;transition:color .2s}
+.foot a:hover{color:var(--accent-hi)}
+.foot__bot{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:1rem;font-size:.78rem;color:var(--fg-muted)}
+.foot .lockup{margin-bottom:1.25rem}
+
+/* --- responsive ----------------------------------------------------------- */
+@media (max-width:1080px){
+  .rev{grid-template-columns:1fr}
+  .rev__label{max-width:none}
+}
+@media (max-width:1180px) and (min-width:901px){
+  .booking__grid{grid-template-columns:1fr 1fr}
+  #bookSubmit{grid-column:1/-1}
+  .pop--right{left:0;right:auto}
+}
+@media (max-width:900px){
+  :root{--nav-h:60px}
+  .nav__links{display:none}
+  .burger{display:flex}
+  .booking__grid{grid-template-columns:1fr}
+  .booking{margin-top:-2.5rem}
+  .pop,.pop--right{position:fixed;inset:auto 0 0;top:auto;max-height:82dvh;overflow:auto;border-radius:var(--r) var(--r) 0 0;padding:1.25rem}
+  .optlist{min-width:0}
+  .cal{flex-direction:column;gap:1.5rem}
+  .cal__m{min-width:0}
+  .about__grid{grid-template-columns:1fr}
+  .about__media{margin-top:0;order:-1}
+  .about__pair{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .room{grid-template-columns:1fr;align-items:start}
+  .bento{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:clamp(200px,52vw,260px)}
+  .cell--a,.cell--b,.cell--c,.cell--d,.cell--e{grid-area:auto}
+  .rev__q{grid-template-columns:1fr;gap:1.5rem}
+  .quote{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:1.25rem}
+  .rev__q .quote:first-child{border-top:0;padding-top:0}
+  .foot__grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .nav .langs{display:none}
+  .hero__in{padding-top:calc(var(--nav-h) + 3.5rem)}
+  .facts{grid-template-columns:1fr}
+  .hero__cta .btn{flex:1 1 auto}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .ln > span{transform:none}
+  .hero__sub,.hero__cta{opacity:1}
+  .rooms__track,.gal__track{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<!-- brand mark, redrawn from the property's own printed collateral -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="mk" viewBox="0 0 64 56">
+    <path fill-rule="evenodd" d="M6 54V18h3.5v4h1.75v-4h3.5v4h1.75v-4H20v36ZM44 54V18h3.5v4h1.75v-4h3.5v4h1.75v-4H58v36ZM22 54V8h5v4h2.5V8h5v4H37V8h5v46ZM28 54V41a4 4 0 0 1 8 0v13ZM10 29h5v6h-5ZM49 29h5v6h-5ZM30 20h4v5h-4Z"/>
+  </symbol>
+  <symbol id="arrL" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="arrR" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="bed" viewBox="0 0 24 24"><path d="M3 19.5V6M3 12h18v7.5M3 19.5h18M6.5 12V9h4.5v3"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14.5 4H20v5.5M9.5 20H4v-5.5M20 4l-6.5 6.5M4 20l6.5-6.5"/></symbol>
+  <symbol id="ppl" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4 3.4-6.4 7.5-6.4s7.5 2.4 7.5 6.4"/></symbol>
+</defs></svg>
+
+<header class="nav is-hero" id="nav">
+  <div class="nav__in wrap">
+    <a class="lockup" href="#top" aria-label="Castello Gulich, Poreč">
+      <svg class="mark" viewBox="0 0 64 56" aria-hidden="true"><use href="#mk"/></svg>
+      <span class="lockup__type">
+        <span class="lockup__a">Castello</span>
+        <span class="lockup__b">Gulich</span>
+      </span>
+    </a>
+    <div class="nav__right">
+      <ul class="nav__links">
+        <li><a class="nav__link" href="#rooms" data-i18n="nav.rooms">Rooms</a></li>
+        <li><a class="nav__link" href="#house" data-i18n="nav.house">The house</a></li>
+        <li><a class="nav__link" href="#reviews" data-i18n="nav.reviews">Guests</a></li>
+        <li><a class="nav__link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="langs" role="group" aria-label="Language">
+        <button class="lang" type="button" data-setlang="en" aria-current="true">EN</button>
+        <button class="lang" type="button" data-setlang="hr" aria-current="false">HR</button>
+        <button class="lang" type="button" data-setlang="de" aria-current="false">DE</button>
+      </div>
+      <a class="btn btn--gold" href="#book" data-i18n="cta.book">Book</a>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="sheet">
+        <span></span><span class="vh" data-i18n="a11y.menu">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="sheet__top">
+    <a class="lockup" href="#top">
+      <svg class="mark" viewBox="0 0 64 56" aria-hidden="true"><use href="#mk"/></svg>
+      <span class="lockup__type"><span class="lockup__a">Castello</span><span class="lockup__b">Gulich</span></span>
+    </a>
+    <button class="sheet__close" type="button" id="sheetClose"><span aria-hidden="true">&times;</span><span class="vh" data-i18n="a11y.close">Close</span></button>
+  </div>
+  <ul class="sheet__links">
+    <li><a href="#rooms" data-i18n="nav.rooms">Rooms</a></li>
+    <li><a href="#house" data-i18n="nav.house">The house</a></li>
+    <li><a href="#reviews" data-i18n="nav.reviews">Guests</a></li>
+    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+  <div class="sheet__foot">
+    <div class="langs" role="group" aria-label="Language">
+      <button class="lang" type="button" data-setlang="en" aria-current="true">EN</button>
+      <button class="lang" type="button" data-setlang="hr" aria-current="false">HR</button>
+      <button class="lang" type="button" data-setlang="de" aria-current="false">DE</button>
+    </div>
+    <a class="btn btn--gold" href="#book" data-i18n="cta.book">Book</a>
+  </div>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<section class="hero">
+  <div class="hero__media">
+    <div class="hero__zoom">
+      <picture>
+        <source type="image/avif" sizes="100vw" srcset="assets/img/porec-640.avif 640w, assets/img/porec-1280.avif 1280w, assets/img/porec-1920.avif 1920w">
+        <source type="image/webp" sizes="100vw" srcset="assets/img/porec-640.webp 640w, assets/img/porec-1280.webp 1280w, assets/img/porec-1920.webp 1920w">
+        <img class="hero__img" src="assets/img/porec-1280.jpg" sizes="100vw"
+             srcset="assets/img/porec-640.jpg 640w, assets/img/porec-1280.jpg 1280w, assets/img/porec-1920.jpg 1920w"
+             width="2000" height="1333" fetchpriority="high" decoding="async"
+             data-i18n-alt="alt.hero" alt="The old town of Poreč at sunset, seen across the water">
+      </picture>
+    </div>
+  </div>
+  <div class="hero__in">
+    <div class="hero__copy">
+      <h1>
+        <span class="ln"><span data-i18n="hero.l1">Istria beyond time</span></span>
+        <span class="ln"><span data-i18n="hero.l2">Castello Gulich</span></span>
+      </h1>
+      <div class="hero__cta">
+        <a class="btn btn--gold btn--lg" href="#book" data-i18n="cta.book">Book</a>
+        <a class="btn btn--onphoto btn--lg" href="#rooms" data-i18n="cta.rooms">See the rooms</a>
+      </div>
+    </div>
+  </div>
+  <span id="navSentinel" aria-hidden="true"></span>
+</section>
+
+<section class="booking" id="book" aria-labelledby="bookH">
+  <div class="wrap">
+    <h2 class="vh" id="bookH" data-i18n="bk.title">Check availability</h2>
+    <div class="booking__card">
+      <form class="booking__grid" id="bookForm" novalidate>
+        <div class="field" id="fIn">
+          <span class="lbl" id="lblIn" data-i18n="bk.checkin">Check-in</span>
+          <button class="picker" type="button" id="btnIn" aria-expanded="false" aria-haspopup="dialog" aria-labelledby="lblIn valIn">
+            <span class="picker__val" id="valIn" data-empty="true" data-i18n="bk.pick">Select a date</span>
+            <svg class="picker__ico" aria-hidden="true"><use href="#cal"/></svg>
+          </button>
+          <span class="field__err" id="errIn" data-i18n="bk.err_dates">Choose a check-in and a check-out date.</span>
+        </div>
+
+        <div class="field" id="fOut">
+          <span class="lbl" id="lblOut" data-i18n="bk.checkout">Check-out</span>
+          <button class="picker" type="button" id="btnOut" aria-expanded="false" aria-haspopup="dialog" aria-labelledby="lblOut valOut">
+            <span class="picker__val" id="valOut" data-empty="true" data-i18n="bk.pick">Select a date</span>
+            <svg class="picker__ico" aria-hidden="true"><use href="#cal"/></svg>
+          </button>
+          <span class="field__err" id="errOut" data-i18n="bk.err_order">Check-out has to be after check-in.</span>
+
+          <div class="pop" id="calPop" role="dialog" aria-modal="false" aria-labelledby="calTitle">
+            <span class="vh" id="calTitle" data-i18n="bk.caltitle">Choose your dates</span>
+            <div class="cal">
+              <div class="cal__m">
+                <div class="cal__head">
+                  <button class="cal__nav" type="button" id="calPrev"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#arrL"/></svg><span class="vh" data-i18n="bk.prevmonth">Previous month</span></button>
+                  <span class="cal__title" id="calT1"></span>
+                  <span style="width:32px"></span>
+                </div>
+                <div class="cal__dow" id="dow1"></div>
+                <div class="cal__grid" id="grid1" role="grid" aria-labelledby="calT1"></div>
+              </div>
+              <div class="cal__m">
+                <div class="cal__head">
+                  <span style="width:32px"></span>
+                  <span class="cal__title" id="calT2"></span>
+                  <button class="cal__nav" type="button" id="calNext"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#arrR"/></svg><span class="vh" data-i18n="bk.nextmonth">Next month</span></button>
+                </div>
+                <div class="cal__dow" id="dow2"></div>
+                <div class="cal__grid" id="grid2" role="grid" aria-labelledby="calT2"></div>
+              </div>
+            </div>
+            <div class="pop__foot">
+              <span class="pop__hint" id="calHint"></span>
+              <button class="linkish" type="button" id="calClear" data-i18n="bk.clear">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" id="fGuests">
+          <span class="lbl" id="lblG" data-i18n="bk.guests">Guests</span>
+          <button class="picker" type="button" id="btnG" aria-expanded="false" aria-haspopup="dialog" aria-labelledby="lblG valG">
+            <span class="picker__val" id="valG"></span>
+            <svg class="picker__ico" aria-hidden="true"><use href="#ppl"/></svg>
+          </button>
+          <div class="pop" id="gPop" role="dialog" aria-modal="false" aria-label="Guests" style="min-width:280px">
+            <div class="stepper">
+              <span class="stepper__lbl" data-i18n="bk.adults">Adults</span>
+              <span class="stepper__ctl">
+                <button class="stepper__btn" type="button" data-step="adults" data-d="-1">&minus;<span class="vh" data-i18n="bk.less">Fewer</span></button>
+                <span class="stepper__n" id="nAdults" aria-live="polite">2</span>
+                <button class="stepper__btn" type="button" data-step="adults" data-d="1">+<span class="vh" data-i18n="bk.more">More</span></button>
+              </span>
+            </div>
+            <div class="stepper">
+              <span class="stepper__lbl" data-i18n="bk.children">Children</span>
+              <span class="stepper__ctl">
+                <button class="stepper__btn" type="button" data-step="children" data-d="-1">&minus;<span class="vh" data-i18n="bk.less">Fewer</span></button>
+                <span class="stepper__n" id="nChildren" aria-live="polite">0</span>
+                <button class="stepper__btn" type="button" data-step="children" data-d="1">+<span class="vh" data-i18n="bk.more">More</span></button>
+              </span>
+            </div>
+            <div class="stepper">
+              <span class="stepper__lbl" data-i18n="bk.rooms">Rooms</span>
+              <span class="stepper__ctl">
+                <button class="stepper__btn" type="button" data-step="rooms" data-d="-1">&minus;<span class="vh" data-i18n="bk.less">Fewer</span></button>
+                <span class="stepper__n" id="nRooms" aria-live="polite">1</span>
+                <button class="stepper__btn" type="button" data-step="rooms" data-d="1">+<span class="vh" data-i18n="bk.more">More</span></button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" id="fRoom">
+          <span class="lbl" id="lblR" data-i18n="bk.roomtype">Room type</span>
+          <button class="picker" type="button" id="btnR" aria-expanded="false" aria-haspopup="dialog" aria-labelledby="lblR valR">
+            <span class="picker__val" id="valR"></span>
+            <svg class="picker__ico" aria-hidden="true"><use href="#bed"/></svg>
+          </button>
+          <div class="pop pop--right" id="rPop" role="dialog" aria-modal="false" data-i18n-aria-label="bk.roomtype" aria-label="Room type">
+            <ul class="optlist" role="radiogroup" data-i18n-aria-label="bk.roomtype" aria-label="Room type">
+              <li><button class="opt" type="button" role="radio" aria-checked="true" data-room="any">
+                <span class="opt__t" data-i18n="bk.anyroom">Any room</span>
+                <span class="opt__s" data-i18n="bk.anyroom_s">Whatever is free on your dates</span>
+              </button></li>
+              <li><button class="opt" type="button" role="radio" aria-checked="false" data-room="double">
+                <span class="opt__t" data-i18n="room1.name">Double Room</span>
+                <span class="opt__s" data-i18n="room1.meta">13 m&sup2; &middot; one queen bed</span>
+              </button></li>
+              <li><button class="opt" type="button" role="radio" aria-checked="false" data-room="twin">
+                <span class="opt__t" data-i18n="room2.name">Twin Room</span>
+                <span class="opt__s" data-i18n="room2.meta">17 m&sup2; &middot; two single beds</span>
+              </button></li>
+            </ul>
+          </div>
+        </div>
+
+        <button class="btn btn--gold btn--lg" type="submit" id="bookSubmit" data-i18n="cta.book">Book</button>
+      </form>
+
+      <!-- Booking engine mount.
+           Drop the Phobs / SiteMinder / Booking.com widget iframe in here, remove `hidden`,
+           and set CG.booking.adapter = 'iframe'. Nothing else in this file has to change. -->
+      <div id="booking-engine-mount" hidden></div>
+
+      <p class="booking__note" data-i18n="bk.note">Free cancellation. Check-in from 15:30, check-out until 10:00.</p>
+      <p class="vh" id="bookLive" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about" aria-labelledby="aboutH">
+  <div class="wrap">
+    <div class="about__grid">
+      <div class="reveal">
+        <p class="about__kicker" data-i18n="about.kicker">The Gulić house near Poreč</p>
+        <h2 id="aboutH" data-i18n="about.h2">A holiday with a view of the past</h2>
+        <div class="about__body">
+          <p data-i18n="about.p1">Traditional Istrian architecture is bound to the land and the karst around it. Its two clearest signs, the stone house and the šterna, the rainwater well, kept life going on this peninsula for centuries. The stone gave shelter and held the warmth, while the well held what mattered most: the water.</p>
+          <p data-i18n="about.p2">Castello Gulich is more than a holiday house. It is an attempt to keep a piece of Istrian history and tradition, and to give it a new life at the same time, in a place where the past meets the way we live now.</p>
+          <p data-i18n="about.p3">We kept the original stone walls, the heavy wooden beams and the traditional detail, and gave the rooms modern comfort and everything a good stay needs. Outside we wanted the same. Old stone walls, a Mediterranean garden and a wide terrace make a private place to relax in the open air.</p>
+          <p data-i18n="about.p4">Visit us and enjoy history, tradition and comfort together in a beautiful Mediterranean setting.</p>
+        </div>
+      </div>
+      <div class="about__media reveal">
+        <picture>
+          <source type="image/avif" sizes="(max-width:900px) 100vw, 40vw" srcset="assets/img/house-facade-640.avif 640w, assets/img/house-facade-1280.avif 1280w, assets/img/house-facade-1863.avif 1863w">
+          <source type="image/webp" sizes="(max-width:900px) 100vw, 40vw" srcset="assets/img/house-facade-640.webp 640w, assets/img/house-facade-1280.webp 1280w, assets/img/house-facade-1863.webp 1863w">
+          <img src="assets/img/house-facade-1280.jpg" sizes="(max-width:900px) 100vw, 40vw"
+               srcset="assets/img/house-facade-640.jpg 640w, assets/img/house-facade-1280.jpg 1280w, assets/img/house-facade-1863.jpg 1863w"
+               width="1863" height="1536" loading="lazy" decoding="async"
+               data-i18n-alt="alt.house" alt="The three-storey stone house seen from the garden, with green shutters and a palm">
+        </picture>
+      </div>
+    </div>
+
+    <div class="about__pair reveal">
+      <picture>
+        <source type="image/avif" sizes="(max-width:900px) 100vw, 40vw" srcset="assets/img/well-new-640.avif 640w, assets/img/well-new-1280.avif 1280w, assets/img/well-new-1920.avif 1920w">
+        <source type="image/webp" sizes="(max-width:900px) 100vw, 40vw" srcset="assets/img/well-new-640.webp 640w, assets/img/well-new-1280.webp 1280w, assets/img/well-new-1920.webp 1920w">
+        <img src="assets/img/well-new-1280.jpg" sizes="(max-width:900px) 100vw, 40vw"
+             srcset="assets/img/well-new-640.jpg 640w, assets/img/well-new-1280.jpg 1280w, assets/img/well-new-1920.jpg 1920w"
+             width="2848" height="1600" loading="lazy" decoding="async"
+             data-i18n-alt="alt.wellnew" alt="The stone šterna in the courtyard at dusk, beside the house">
+      </picture>
+      <picture>
+        <source type="image/avif" sizes="(max-width:900px) 100vw, 56vw" srcset="assets/img/outdoor-640.avif 640w, assets/img/outdoor-1280.avif 1280w, assets/img/outdoor-1376.avif 1376w">
+        <source type="image/webp" sizes="(max-width:900px) 100vw, 56vw" srcset="assets/img/outdoor-640.webp 640w, assets/img/outdoor-1280.webp 1280w, assets/img/outdoor-1376.webp 1376w">
+        <img src="assets/img/outdoor-1280.jpg" sizes="(max-width:900px) 100vw, 56vw"
+             srcset="assets/img/outdoor-640.jpg 640w, assets/img/outdoor-1280.jpg 1280w, assets/img/outdoor-1376.jpg 1376w"
+             width="1376" height="768" loading="lazy" decoding="async"
+             data-i18n-alt="alt.outdoor" alt="Lavender in front of the stone wall of the house at dusk">
+      </picture>
+    </div>
+
+    <div class="facts reveal">
+      <div class="fact"><div class="fact__n">12</div><div class="fact__t" data-i18n="about.f1">rooms, each with a private bathroom</div></div>
+      <div class="fact"><div class="fact__n">1700s</div><div class="fact__t" data-i18n="about.f2">stone house, restored inside</div></div>
+      <div class="fact"><div class="fact__n">3 km</div><div class="fact__t" data-i18n="about.f3">to the centre of Poreč</div></div>
+      <div class="fact"><div class="fact__n">0 &euro;</div><div class="fact__t" data-i18n="about.f4">private parking on site</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rooms" aria-labelledby="roomsH">
+  <div class="wrap">
+    <div class="rooms__head reveal">
+      <div>
+        <h2 id="roomsH" data-i18n="rooms.h2">Rooms</h2>
+        <p class="lead" data-i18n="rooms.lead">Twelve rooms across three floors. Bare stone on one wall, beams overhead, and a bathroom of your own in every one.</p>
+      </div>
+      <div class="carnav">
+        <span class="carbars" id="roomBars" aria-hidden="true"></span>
+        <button class="carbtn" type="button" id="roomPrev"><svg aria-hidden="true"><use href="#arrL"/></svg><span class="vh" data-i18n="rooms.prev">Previous room</span></button>
+        <button class="carbtn" type="button" id="roomNext"><svg aria-hidden="true"><use href="#arrR"/></svg><span class="vh" data-i18n="rooms.next">Next room</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="vh" id="roomLive" role="status" aria-live="polite"></p>
+    <div class="rooms__track" id="roomTrack" tabindex="0" aria-roledescription="carousel" data-i18n-aria-label="rooms.h2" aria-label="Rooms">
+      <article class="room" role="group" aria-roledescription="slide">
+        <div class="gal" data-gal>
+          <div class="gal__track" data-gal-track>
+            <img src="assets/img/double-01-1280.jpg" sizes="(max-width:900px) 100vw, 62vw" srcset="assets/img/double-01-640.jpg 640w, assets/img/double-01-1280.jpg 1280w, assets/img/double-01-1920.jpg 1920w" width="2048" height="1536" loading="lazy" decoding="async" data-i18n-alt="alt.d1" alt="Double room with a red bed against a stone wall">
+            <img src="assets/img/double-02-1280.jpg" sizes="(max-width:900px) 100vw, 62vw" srcset="assets/img/double-02-640.jpg 640w, assets/img/double-02-1280.jpg 1280w, assets/img/double-02-1920.jpg 1920w" width="2048" height="1536" loading="lazy" decoding="async" data-i18n-alt="alt.d2" alt="Double room with a wrought iron bed and a desk by the window">
+            <img src="assets/img/double-03-1280.jpg" sizes="(max-width:900px) 100vw, 62vw" srcset="assets/img/double-03-640.jpg 640w, assets/img/double-03-1280.jpg 1280w, assets/img/double-03-1920.jpg 1920w" width="2048" height="1536" loading="lazy" decoding="async" data-i18n-alt="alt.d3" alt="Double room under exposed beams with a flat-screen television">
+            <img src="assets/img/double-04-1280.jpg" sizes="(max-width:900px) 100vw, 62vw" srcset="assets/img/double-04-640.jpg 640w, assets/img/double-04-1280.jpg 1280w, assets/img/double-04-1920.jpg 1920w" width="2048" height="1536" loading="lazy" decoding="async" data-i18n-alt="alt.d4" alt="Double room with an arched window and a stone wall">
+            <img src="assets/img/double-05-1280.jpg" sizes="(max-width:900px) 100vw, 62vw" srcset="assets/img/double-05-640.jpg 640w, assets/img/double-05-1280.jpg 1280w, assets/img/double-05-1920.jpg 1920w" width="2048" height="1365" loading="lazy" decoding="async" data-i18n-alt="alt.d5" alt="Double room with a wardrobe, a desk and a small fridge">
+          </div>
+          <div class="gal__arrows">
+            <button class="carbtn" type="button" data-gal-prev><svg aria-hidden="true"><use href="#arrL"/></svg><span class="vh" data-i18n="rooms.photoPrev">Previous photo</span></button>
+            <button class="carbtn" type="button" data-gal-next><svg aria-hidden="true"><use href="#arrR"/></svg><span class="vh" data-i18n="rooms.photoNext">Next photo</span></button>
+          </div>
+          <div class="gal__bars" data-gal-bars aria-hidden="true"></div>
+        </div>
+        <div class="room__body">
+          <div>
+            <h3 data-i18n="room1.name">Double Room</h3>
+            <p class="room__meta"><span data-i18n="room1.meta">13 m&sup2; &middot; one queen bed</span></p>
+            <p class="room__txt" data-i18n="room1.body">A queen bed against bare Istrian stone, a desk by the window, and a private bathroom with a shower.</p>
+            <ul class="amen">
+              <li data-i18n="amen.ac">Air conditioning</li>
+              <li data-i18n="amen.bath">Private bathroom</li>
+              <li data-i18n="amen.desk">Desk</li>
+              <li data-i18n="amen.tv">Flat-screen TV</li>
+              <li data-i18n="amen.wifi">Free WiFi</li>
+            </ul>
+          </div>
+          <a class="btn btn--ghost" href="#book" data-room-pick="double" data-i18n="cta.book">Book</a>
+        </div>
+      </article>
+
+      <article class="room" role="group" aria-roledescription="slide">
+        <div class="gal" data-gal>
+          <div class="gal__track" data-gal-track>
+            <img src="assets/img/twin-01-1280.jpg" sizes="(max-width:900px) 100vw, 62vw" srcset="assets/img/twin-01-640.jpg 640w, assets/img/twin-01-1280.jpg 1280w, assets/img/twin-01-1920.jpg 1920w" width="2048" height="1536" loading="lazy" decoding="async" data-i18n-alt="alt.t1" alt="Twin room with two beds, a wardrobe and a stone wall">
+            <img src="assets/img/twin-02-1280.jpg" sizes="(max-width:900px) 100vw, 62vw" srcset="assets/img/twin-02-640.jpg 640w, assets/img/twin-02-1280.jpg 1280w, assets/img/twin-02-1920.jpg 1920w" width="2048" height="1365" loading="lazy" decoding="async" data-i18n-alt="alt.t2" alt="Twin room with green covers and a window in the stone wall">
+            <img src="assets/img/twin-03-1280.jpg" sizes="(max-width:900px) 100vw, 62vw" srcset="assets/img/twin-03-640.jpg 640w, assets/img/twin-03-1280.jpg 1280w, assets/img/twin-03-1920.jpg 1920w" width="2048" height="1536" loading="lazy" decoding="async" data-i18n-alt="alt.t3" alt="Twin room with two beds side by side under a sloped ceiling">
+            <img src="assets/img/twin-04-1280.jpg" sizes="(max-width:900px) 100vw, 62vw" srcset="assets/img/twin-04-640.jpg 640w, assets/img/twin-04-1280.jpg 1280w, assets/img/twin-04-1920.jpg 1920w" width="2048" height="1536" loading="lazy" decoding="async" data-i18n-alt="alt.t4" alt="Twin room with two windows and heavy stone walls">
+            <img src="assets/img/twin-05-1280.jpg" sizes="(max-width:900px) 100vw, 62vw" srcset="assets/img/twin-05-640.jpg 640w, assets/img/twin-05-1280.jpg 1280w, assets/img/twin-05-1920.jpg 1920w" width="2048" height="1536" loading="lazy" decoding="async" data-i18n-alt="alt.t5" alt="Twin room with beams overhead and an arched window">
+          </div>
+          <div class="gal__arrows">
+            <button class="carbtn" type="button" data-gal-prev><svg aria-hidden="true"><use href="#arrL"/></svg><span class="vh" data-i18n="rooms.photoPrev">Previous photo</span></button>
+            <button class="carbtn" type="button" data-gal-next><svg aria-hidden="true"><use href="#arrR"/></svg><span class="vh" data-i18n="rooms.photoNext">Next photo</span></button>
+          </div>
+          <div class="gal__bars" data-gal-bars aria-hidden="true"></div>
+        </div>
+        <div class="room__body">
+          <div>
+            <h3 data-i18n="room2.name">Twin Room</h3>
+            <p class="room__meta"><span data-i18n="room2.meta">17 m&sup2; &middot; two single beds</span></p>
+            <p class="room__txt" data-i18n="room2.body">Two separate beds under exposed beams, with a wardrobe, air conditioning and a shower room of its own.</p>
+            <ul class="amen">
+              <li data-i18n="amen.ac">Air conditioning</li>
+              <li data-i18n="amen.bath">Private bathroom</li>
+              <li data-i18n="amen.desk">Desk</li>
+              <li data-i18n="amen.tv">Flat-screen TV</li>
+              <li data-i18n="amen.wifi">Free WiFi</li>
+            </ul>
+          </div>
+          <a class="btn btn--ghost" href="#book" data-room-pick="twin" data-i18n="cta.book">Book</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="house" aria-labelledby="houseH">
+  <div class="wrap">
+    <h2 id="houseH" class="reveal" data-i18n="house.h2">The house and the garden</h2>
+    <div class="bento reveal">
+      <article class="cell cell--a">
+        <img src="assets/img/dining-hall-1280.jpg" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/img/dining-hall-640.jpg 640w, assets/img/dining-hall-1280.jpg 1280w, assets/img/dining-hall-1920.jpg 1920w" width="2048" height="1536" loading="lazy" decoding="async" data-i18n-alt="alt.dining" alt="The long dining room with wooden tables, exposed beams and the old fireplace">
+        <div class="cell__txt"><h3 data-i18n="house.c1t">Dining room</h3><p data-i18n="house.c1b">Long tables under exposed beams, with the old fireplace at the far end and a kitchen guests can use.</p></div>
+      </article>
+      <article class="cell cell--b">
+        <img src="assets/img/breakfast-1170.jpg" sizes="(max-width:900px) 100vw, 50vw" srcset="assets/img/breakfast-640.jpg 640w, assets/img/breakfast-1170.jpg 1170w" width="1170" height="710" loading="lazy" decoding="async" data-i18n-alt="alt.breakfast" alt="Breakfast laid out with Istrian ham, cheese, fruit and fresh bread">
+        <div class="cell__txt"><h3 data-i18n="house.c2t">Breakfast</h3><p data-i18n="house.c2b">Istrian ham, local cheese, fruit and bread out of the oven.</p></div>
+      </article>
+      <article class="cell cell--c">
+        <img src="assets/img/terrace-1280.jpg" sizes="(max-width:900px) 100vw, 25vw" srcset="assets/img/terrace-640.jpg 640w, assets/img/terrace-1280.jpg 1280w, assets/img/terrace-1920.jpg 1920w" width="2048" height="1365" loading="lazy" decoding="async" data-i18n-alt="alt.terrace" alt="The covered pergola terrace set with breakfast tables">
+        <div class="cell__txt"><h3 data-i18n="house.c3t">Terrace</h3><p data-i18n="house.c3b">Shaded by a pergola, set for breakfast all summer.</p></div>
+      </article>
+      <article class="cell cell--d">
+        <img src="assets/img/garden-gazebo-1280.jpg" sizes="(max-width:900px) 100vw, 25vw" srcset="assets/img/garden-gazebo-640.jpg 640w, assets/img/garden-gazebo-1280.jpg 1280w, assets/img/garden-gazebo-1920.jpg 1920w" width="2048" height="1536" loading="lazy" decoding="async" data-i18n-alt="alt.garden" alt="The walled garden with a gazebo, hanging petunias and a barbecue">
+        <div class="cell__txt"><h3 data-i18n="house.c4t">Garden</h3><p data-i18n="house.c4b">Walled and planted, with a gazebo and a barbecue.</p></div>
+      </article>
+      <article class="cell cell--e">
+        <img src="assets/img/lounge-1280.jpg" sizes="100vw" srcset="assets/img/lounge-640.jpg 640w, assets/img/lounge-1280.jpg 1280w, assets/img/lounge-1920.jpg 1920w" width="2048" height="1365" loading="lazy" decoding="async" data-i18n-alt="alt.lounge" alt="The common room with armchairs and a television set into a stone niche">
+        <div class="cell__txt"><h3 data-i18n="house.c5t">Common room</h3><p data-i18n="house.c5b">Armchairs, a television and the shared kitchen a few steps away.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reviews" aria-labelledby="revH">
+  <div class="wrap rev reveal">
+    <div>
+      <div class="rev__score">8.8</div>
+      <p class="rev__label" data-i18n="rev.label">Fabulous, from 244 guest reviews</p>
+      <a class="rev__link" href="https://www.booking.com/hotel/hr/castello-gulici-porec.html" target="_blank" rel="noopener" data-i18n="rev.link">Read them on Booking.com</a>
+      <h2 class="vh" id="revH" data-i18n="nav.reviews">Guests</h2>
+    </div>
+    <div class="rev__q">
+      <figure class="quote">
+        <blockquote data-i18n="rev.q1">&ldquo;From the first time you enter the hotel, you feel warmly welcomed by nice and friendly staff.&rdquo;</blockquote>
+        <figcaption data-i18n="rev.a1">Mateja, Croatia</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote data-i18n="rev.q2">&ldquo;The historical building has a special atmosphere. Rooms &amp; garden were spacious.&rdquo;</blockquote>
+        <figcaption data-i18n="rev.a2">Somicha, Netherlands</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote data-i18n="rev.q3">&ldquo;The property was exceptionally clean and cozy, and the staff exceeded our expectations.&rdquo;</blockquote>
+        <figcaption data-i18n="rev.a3">Ana, Serbia</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec close" aria-labelledby="closeH">
+  <div class="wrap reveal">
+    <svg class="mark" viewBox="0 0 64 56" aria-hidden="true"><use href="#mk"/></svg>
+    <h2 id="closeH" data-i18n="close.h2">Come and stay</h2>
+    <p data-i18n="close.sub">Twelve rooms, three kilometres from Poreč.</p>
+    <a class="btn btn--gold btn--lg" href="#book" data-i18n="cta.book">Book</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="lockup" href="#top" aria-label="Castello Gulich, Poreč">
+          <svg class="mark" viewBox="0 0 64 56" aria-hidden="true"><use href="#mk"/></svg>
+          <span class="lockup__type"><span class="lockup__a">Castello</span><span class="lockup__b">Gulich</span></span>
+        </a>
+        <ul>
+          <li>Lindarska 13, 52440 Poreč-Parenzo</li>
+          <li>Istria, Croatia</li>
+          <li><a href="https://www.openstreetmap.org/?mlat=45.24497&amp;mlon=13.62041#map=17/45.24497/13.62041" target="_blank" rel="noopener" data-i18n="foot.map">View on the map</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot.stay">Your stay</h3>
+        <ul>
+          <li data-i18n="foot.checkin">Check-in from 15:30</li>
+          <li data-i18n="foot.checkout">Check-out until 10:00</li>
+          <li data-i18n="foot.cancel">Free cancellation</li>
+          <li data-i18n="foot.pets">No pets</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot.book">Booking</h3>
+        <ul>
+          <li><a href="#book" data-i18n="foot.direct">Check availability</a></li>
+          <li><a href="https://www.booking.com/hotel/hr/castello-gulici-porec.html" target="_blank" rel="noopener">Booking.com</a></li>
+          <!-- TODO owner: telephone and e-mail address for this column. -->
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bot">
+      <span>&copy; <span id="yr">2026</span> Castello Gulich</span>
+      <span data-i18n="foot.photos">Photographs of the property.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-labelledby="lbT">
+  <div class="lb__in">
+    <figure class="lb__stage">
+      <img class="lb__img" id="lbImg" alt="" decoding="async">
+      <figcaption class="lb__cap">
+        <span class="lb__t" id="lbT"></span>
+        <span class="lb__s" id="lbS"></span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="lb__bars" id="lbBars" aria-hidden="true"></div>
+  <button class="lb__btn lb__close" type="button" id="lbClose">
+    <span aria-hidden="true">&times;</span><span class="vh" data-i18n="a11y.close">Close</span>
+  </button>
+  <button class="lb__btn lb__prev" type="button" id="lbPrev">
+    <svg aria-hidden="true"><use href="#arrL"/></svg><span class="vh" data-i18n="rooms.photoPrev">Previous photo</span>
+  </button>
+  <button class="lb__btn lb__next" type="button" id="lbNext">
+    <svg aria-hidden="true"><use href="#arrR"/></svg><span class="vh" data-i18n="rooms.photoNext">Next photo</span>
+  </button>
+  <p class="vh" id="lbLive" role="status" aria-live="polite"></p>
+</dialog>
+
+<noscript><style>.reveal{opacity:1;transform:none}.hero h1 .ln>span{transform:none}.hero__sub,.hero__cta{opacity:1}.gal__arrows,.carnav{display:none}.gal__track img{cursor:default}.gal__track{overflow-x:auto}</style></noscript>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"Hotel","name":"Castello Gulich",
+  "url":"https://castellogulich.hr/",
+  "image":"https://castellogulich.hr/assets/img/porec-1280.jpg",
+  "description":"An eighteenth-century stone house 3 km from the centre of Poreč, with twelve rooms, a walled garden and free private parking.",
+  "address":{"@type":"PostalAddress","streetAddress":"Lindarska 13","addressLocality":"Poreč-Parenzo","postalCode":"52440","addressRegion":"Istria","addressCountry":"HR"},
+  "geo":{"@type":"GeoCoordinates","latitude":45.2449749,"longitude":13.6204076},
+  "starRating":{"@type":"Rating","ratingValue":3},
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":8.8,"bestRating":10,"worstRating":1,"ratingCount":244},
+  "numberOfRooms":12,"checkinTime":"15:30","checkoutTime":"10:00",
+  "petsAllowed":false,
+  "amenityFeature":[
+    {"@type":"LocationFeatureSpecification","name":"Free private parking","value":true},
+    {"@type":"LocationFeatureSpecification","name":"Free WiFi","value":true},
+    {"@type":"LocationFeatureSpecification","name":"Garden","value":true},
+    {"@type":"LocationFeatureSpecification","name":"Terrace","value":true},
+    {"@type":"LocationFeatureSpecification","name":"Shared kitchen","value":true},
+    {"@type":"LocationFeatureSpecification","name":"Air conditioning","value":true},
+    {"@type":"LocationFeatureSpecification","name":"Breakfast","value":true}
+  ]
+}
+</script>
+
+<script>
+"use strict";
+/* =============================================================================
+   1. Copy, in three languages. Every visible string lives here.
+============================================================================= */
+const I18N = {
+  en: {
+    "doc.title":"Castello Gulich, Poreč",
+    "doc.desc":"An eighteenth-century stone house above Poreč. Twelve rooms, a walled garden, breakfast under the pergola, free parking.",
+    "a11y.skip":"Skip to content","a11y.menu":"Menu","a11y.close":"Close",
+    "nav.rooms":"Rooms","nav.house":"The house","nav.reviews":"Guests","nav.contact":"Contact",
+    "cta.book":"Book","cta.rooms":"See the rooms",
+    "hero.l1":"Istria beyond time","hero.l2":"Castello Gulich",
+    "bk.title":"Check availability","bk.checkin":"Check-in","bk.checkout":"Check-out","bk.guests":"Guests",
+    "bk.pick":"Select a date","bk.caltitle":"Choose your dates","bk.clear":"Clear",
+    "bk.prevmonth":"Previous month","bk.nextmonth":"Next month",
+    "bk.adults":"Adults","bk.children":"Children","bk.rooms":"Rooms","bk.less":"Fewer","bk.more":"More",
+    "lb.zoom":"View photos full size","lb.view":"View photo",
+    "bk.roomtype":"Room type","bk.anyroom":"Any room","bk.anyroom_s":"Whatever is free on your dates",
+    "bk.err_dates":"Choose a check-in and a check-out date.",
+    "bk.err_order":"Check-out has to be after check-in.",
+    "bk.hint_in":"Pick your arrival date.","bk.hint_out":"Now pick your departure date.",
+    "bk.note":"Free cancellation. Check-in from 15:30, check-out until 10:00.",
+    "bk.sending":"Opening availability",
+    "about.kicker":"The Gulić house near Poreč",
+    "about.h2":"A holiday with a view of the past",
+    "about.p1":"Traditional Istrian architecture is bound to the land and the karst around it. Its two clearest signs, the stone house and the šterna, the rainwater well, kept life going on this peninsula for centuries. The stone gave shelter and held the warmth, while the well held what mattered most: the water.",
+    "about.p2":"Castello Gulich is more than a holiday house. It is an attempt to keep a piece of Istrian history and tradition, and to give it a new life at the same time, in a place where the past meets the way we live now.",
+    "about.p3":"We kept the original stone walls, the heavy wooden beams and the traditional detail, and gave the rooms modern comfort and everything a good stay needs. Outside we wanted the same. Old stone walls, a Mediterranean garden and a wide terrace make a private place to relax in the open air.",
+    "about.p4":"Visit us and enjoy history, tradition and comfort together in a beautiful Mediterranean setting.",
+    "about.f1":"rooms, each with a private bathroom","about.f2":"stone house, restored inside",
+    "about.f3":"to the centre of Poreč","about.f4":"private parking on site",
+    "rooms.h2":"Rooms",
+    "rooms.lead":"Twelve rooms across three floors. Bare stone on one wall, beams overhead, and a bathroom of your own in every one.",
+    "rooms.prev":"Previous room","rooms.next":"Next room","rooms.photoPrev":"Previous photo","rooms.photoNext":"Next photo",
+    "room1.name":"Double Room","room1.meta":"13 m² · one queen bed",
+    "room1.body":"A queen bed against bare Istrian stone, a desk by the window, and a private bathroom with a shower.",
+    "room2.name":"Twin Room","room2.meta":"17 m² · two single beds",
+    "room2.body":"Two separate beds under exposed beams, with a wardrobe, air conditioning and a shower room of its own.",
+    "amen.ac":"Air conditioning","amen.bath":"Private bathroom","amen.desk":"Desk","amen.tv":"Flat-screen TV","amen.wifi":"Free WiFi",
+    "house.h2":"The house and the garden",
+    "house.c1t":"Dining room","house.c1b":"Long tables under exposed beams, with the old fireplace at the far end and a kitchen guests can use.",
+    "house.c2t":"Breakfast","house.c2b":"Istrian ham, local cheese, fruit and bread out of the oven.",
+    "house.c3t":"Terrace","house.c3b":"Shaded by a pergola, set for breakfast all summer.",
+    "house.c4t":"Garden","house.c4b":"Walled and planted, with a gazebo and a barbecue.",
+    "house.c5t":"Common room","house.c5b":"Armchairs, a television and the shared kitchen a few steps away.",
+    "rev.label":"Fabulous, from 244 guest reviews","rev.link":"Read them on Booking.com",
+    "rev.q1":"“From the first time you enter the hotel, you feel warmly welcomed by nice and friendly staff.”","rev.a1":"Mateja, Croatia",
+    "rev.q2":"“The historical building has a special atmosphere. Rooms & garden were spacious.”","rev.a2":"Somicha, Netherlands",
+    "rev.q3":"“The property was exceptionally clean and cozy, and the staff exceeded our expectations.”","rev.a3":"Ana, Serbia",
+    "close.h2":"Come and stay","close.sub":"Twelve rooms, three kilometres from Poreč.",
+    "foot.map":"View on the map","foot.stay":"Your stay","foot.book":"Booking","foot.direct":"Check availability",
+    "foot.checkin":"Check-in from 15:30","foot.checkout":"Check-out until 10:00",
+    "foot.cancel":"Free cancellation","foot.pets":"No pets",
+    "foot.photos":"Photographs of the property.",
+    "alt.hero":"The old town of Poreč at sunset, seen across the water",
+    "alt.house":"The three-storey stone house seen from the garden, with green shutters and a palm",
+    "alt.d1":"Double room with a red bed against a stone wall",
+    "alt.d2":"Double room with a wrought iron bed and a desk by the window",
+    "alt.d3":"Double room under exposed beams with a flat-screen television",
+    "alt.d4":"Double room with an arched window and a stone wall",
+    "alt.d5":"Double room with a wardrobe, a desk and a small fridge",
+    "alt.t1":"Twin room with two beds, a wardrobe and a stone wall",
+    "alt.t2":"Twin room with green covers and a window in the stone wall",
+    "alt.t3":"Twin room with two beds side by side under a sloped ceiling",
+    "alt.t4":"Twin room with two windows and heavy stone walls",
+    "alt.t5":"Twin room with beams overhead and an arched window",
+    "alt.dining":"The long dining room with wooden tables, exposed beams and the old fireplace",
+    "alt.breakfast":"Breakfast laid out with Istrian ham, cheese, fruit and fresh bread",
+    "alt.terrace":"The covered pergola terrace set with breakfast tables",
+    "alt.garden":"The walled garden with a gazebo, hanging petunias and a barbecue",
+    "alt.wellnew":"The stone šterna in the courtyard at dusk, beside the house",
+    "alt.outdoor":"Lavender in front of the stone wall of the house at dusk",
+    "alt.lounge":"The common room with armchairs and a television set into a stone niche"
+  },
+  hr: {
+    "doc.title":"Castello Gulich, Poreč",
+    "doc.desc":"Kamena kuća iz 18. stoljeća iznad Poreča. Dvanaest soba, ograđeni vrt, doručak pod pergolom, besplatan parking.",
+    "a11y.skip":"Prijeđi na sadržaj","a11y.menu":"Izbornik","a11y.close":"Zatvori",
+    "nav.rooms":"Sobe","nav.house":"Kuća","nav.reviews":"Gosti","nav.contact":"Kontakt",
+    "cta.book":"Rezerviraj","cta.rooms":"Pogledaj sobe",
+    "hero.l1":"Istra izvan vremena","hero.l2":"Castello Gulich",
+    "bk.title":"Provjeri dostupnost","bk.checkin":"Dolazak","bk.checkout":"Odlazak","bk.guests":"Gosti",
+    "bk.pick":"Odaberi datum","bk.caltitle":"Odaberite datume","bk.clear":"Poništi",
+    "bk.prevmonth":"Prethodni mjesec","bk.nextmonth":"Sljedeći mjesec",
+    "bk.adults":"Odrasli","bk.children":"Djeca","bk.rooms":"Sobe","bk.less":"Manje","bk.more":"Više",
+    "lb.zoom":"Pogledaj fotografije u punoj veličini","lb.view":"Pogledaj fotografiju",
+    "bk.roomtype":"Tip sobe","bk.anyroom":"Bilo koja soba","bk.anyroom_s":"Što god je slobodno u vašim terminima",
+    "bk.err_dates":"Odaberite datum dolaska i odlaska.",
+    "bk.err_order":"Odlazak mora biti nakon dolaska.",
+    "bk.hint_in":"Odaberite datum dolaska.","bk.hint_out":"Sada odaberite datum odlaska.",
+    "bk.note":"Besplatno otkazivanje. Prijava od 15:30, odjava do 10:00.",
+    "bk.sending":"Otvaram dostupnost",
+    "about.kicker":"Kuća Gulić kod Poreča",
+    "about.h2":"Odmor s pogledom u prošlost",
+    "about.p1":"Istarska tradicijska arhitektura duboko je povezana s prirodom i krškim krajolikom. Njezini najprepoznatljiviji simboli – kamene kuće i šterne (bunari) – stoljećima su omogućavali život na poluotoku. Kamen je pružao zaštitu i čuvao toplinu, dok je šterna čuvala najdragocjeniji resurs – vodu.",
+    "about.p2":"Castello Gulich je više od kuće za odmor. To je pokušaj da sačuvamo dio istarske povijesti i tradicije, a istodobno joj damo novi život – u prostoru u kojem se prošlost prirodno susreće sa suvremenim načinom života.",
+    "about.p3":"Sačuvali smo izvorne kamene zidove, masivne drvene grede i tradicionalne elemente, a istodobno prostoru dali suvremenu udobnost i sve što je potrebno za ugodan boravak. I izvana smo željeli sačuvati istarski karakter imanja. Stari kameni zidovi, mediteranski vrt i prostrana terasa stvaraju privatno mjesto za opuštanje i uživanje na otvorenom.",
+    "about.p4":"Posjetite nas i uživajte u spoju povijesti, tradicije i komfora u prekrasnom mediteranskom okruženju!",
+    "about.f1":"soba, svaka s vlastitom kupaonicom","about.f2":"kamena kuća, iznutra obnovljena",
+    "about.f3":"do centra Poreča","about.f4":"privatni parking uz kuću",
+    "rooms.h2":"Sobe",
+    "rooms.lead":"Dvanaest soba na tri kata. Goli kamen na jednom zidu, grede iznad glave i vlastita kupaonica u svakoj.",
+    "rooms.prev":"Prethodna soba","rooms.next":"Sljedeća soba","rooms.photoPrev":"Prethodna fotografija","rooms.photoNext":"Sljedeća fotografija",
+    "room1.name":"Dvokrevetna soba","room1.meta":"13 m² · bračni krevet",
+    "room1.body":"Bračni krevet uz goli istarski kamen, radni stol kraj prozora i vlastita kupaonica s tušem.",
+    "room2.name":"Soba s dva kreveta","room2.meta":"17 m² · dva odvojena kreveta",
+    "room2.body":"Dva odvojena kreveta pod otvorenim gredama, ormar, klima i vlastita kupaonica s tušem.",
+    "amen.ac":"Klima","amen.bath":"Vlastita kupaonica","amen.desk":"Radni stol","amen.tv":"TV","amen.wifi":"Besplatan WiFi",
+    "house.h2":"Kuća i vrt",
+    "house.c1t":"Blagovaonica","house.c1b":"Dugi stolovi pod otvorenim gredama, stari kamin u dnu prostorije i kuhinja na raspolaganju gostima.",
+    "house.c2t":"Doručak","house.c2b":"Istarski pršut, domaći sir, voće i kruh iz peći.",
+    "house.c3t":"Terasa","house.c3b":"U hladu pergole, cijelo ljeto postavljena za doručak.",
+    "house.c4t":"Vrt","house.c4b":"Ograđen i zasađen, sa sjenicom i roštiljem.",
+    "house.c5t":"Zajednički prostor","house.c5b":"Fotelje, televizor i zajednička kuhinja nekoliko koraka dalje.",
+    "rev.label":"Izvrsno, iz 244 recenzije gostiju","rev.link":"Pročitajte ih na Booking.com",
+    "rev.q1":"“From the first time you enter the hotel, you feel warmly welcomed by nice and friendly staff.”","rev.a1":"Mateja, Hrvatska",
+    "rev.q2":"“The historical building has a special atmosphere. Rooms & garden were spacious.”","rev.a2":"Somicha, Nizozemska",
+    "rev.q3":"“The property was exceptionally clean and cozy, and the staff exceeded our expectations.”","rev.a3":"Ana, Srbija",
+    "close.h2":"Dođite k nama","close.sub":"Dvanaest soba, tri kilometra od Poreča.",
+    "foot.map":"Pogledaj na karti","foot.stay":"Vaš boravak","foot.book":"Rezervacija","foot.direct":"Provjeri dostupnost",
+    "foot.checkin":"Prijava od 15:30","foot.checkout":"Odjava do 10:00",
+    "foot.cancel":"Besplatno otkazivanje","foot.pets":"Bez kućnih ljubimaca",
+    "foot.photos":"Fotografije objekta.",
+    "alt.hero":"Stari grad Poreč u zalazak sunca, gledan s mora",
+    "alt.house":"Trokatna kamena kuća gledana iz vrta, sa zelenim škurama i palmom",
+    "alt.d1":"Dvokrevetna soba s crvenim prekrivačem uz kameni zid",
+    "alt.d2":"Dvokrevetna soba s kovanim krevetom i radnim stolom kraj prozora",
+    "alt.d3":"Dvokrevetna soba pod otvorenim gredama s televizorom",
+    "alt.d4":"Dvokrevetna soba s lučnim prozorom i kamenim zidom",
+    "alt.d5":"Dvokrevetna soba s ormarom, radnim stolom i malim hladnjakom",
+    "alt.t1":"Soba s dva kreveta, ormarom i kamenim zidom",
+    "alt.t2":"Soba s dva kreveta zelenih prekrivača i prozorom u kamenom zidu",
+    "alt.t3":"Soba s dva kreveta jedan uz drugi pod kosim stropom",
+    "alt.t4":"Soba s dva kreveta, dva prozora i debelim kamenim zidovima",
+    "alt.t5":"Soba s dva kreveta, gredama iznad glave i lučnim prozorom",
+    "alt.dining":"Duga blagovaonica s drvenim stolovima, otvorenim gredama i starim kaminom",
+    "alt.breakfast":"Doručak s istarskim pršutom, sirom, voćem i svježim kruhom",
+    "alt.terrace":"Natkrivena terasa s pergolom i postavljenim stolovima za doručak",
+    "alt.garden":"Ograđeni vrt sa sjenicom, visećim petunijama i roštiljem",
+    "alt.wellnew":"Kamena šterna u dvorištu u sumrak, uz kuću",
+    "alt.outdoor":"Lavanda pred kamenim zidom kuće u sumrak",
+    "alt.lounge":"Zajednički prostor s foteljama i televizorom u kamenoj niši"
+  },
+  de: {
+    "doc.title":"Castello Gulich, Poreč",
+    "doc.desc":"Ein Steinhaus aus dem 18. Jahrhundert über Poreč. Zwölf Zimmer, ummauerter Garten, Frühstück unter der Pergola, kostenfreie Parkplätze.",
+    "a11y.skip":"Zum Inhalt springen","a11y.menu":"Menü","a11y.close":"Schließen",
+    "nav.rooms":"Zimmer","nav.house":"Das Haus","nav.reviews":"Gäste","nav.contact":"Kontakt",
+    "cta.book":"Buchen","cta.rooms":"Zimmer ansehen",
+    "hero.l1":"Istrien jenseits der Zeit","hero.l2":"Castello Gulich",
+    "bk.title":"Verfügbarkeit prüfen","bk.checkin":"Anreise","bk.checkout":"Abreise","bk.guests":"Gäste",
+    "bk.pick":"Datum wählen","bk.caltitle":"Wählen Sie Ihre Daten","bk.clear":"Zurücksetzen",
+    "bk.prevmonth":"Voriger Monat","bk.nextmonth":"Nächster Monat",
+    "bk.adults":"Erwachsene","bk.children":"Kinder","bk.rooms":"Zimmer","bk.less":"Weniger","bk.more":"Mehr",
+    "lb.zoom":"Fotos in voller Größe ansehen","lb.view":"Foto ansehen",
+    "bk.roomtype":"Zimmertyp","bk.anyroom":"Beliebiges Zimmer","bk.anyroom_s":"Was an Ihren Daten frei ist",
+    "bk.err_dates":"Bitte Anreise- und Abreisedatum wählen.",
+    "bk.err_order":"Die Abreise muss nach der Anreise liegen.",
+    "bk.hint_in":"Wählen Sie Ihr Anreisedatum.","bk.hint_out":"Wählen Sie nun Ihr Abreisedatum.",
+    "bk.note":"Kostenfreie Stornierung. Check-in ab 15:30, Check-out bis 10:00.",
+    "bk.sending":"Verfügbarkeit wird geöffnet",
+    "about.kicker":"Das Haus Gulić bei Poreč",
+    "about.h2":"Urlaub mit Blick in die Vergangenheit",
+    "about.p1":"Die traditionelle istrische Architektur ist eng mit der Natur und der Karstlandschaft verbunden. Ihre bekanntesten Zeichen, das Steinhaus und die šterna, der Regenwasserbrunnen, haben das Leben auf der Halbinsel jahrhundertelang möglich gemacht. Der Stein gab Schutz und hielt die Wärme, der Brunnen bewahrte das Kostbarste: das Wasser.",
+    "about.p2":"Castello Gulich ist mehr als ein Ferienhaus. Es ist der Versuch, ein Stück istrischer Geschichte und Tradition zu bewahren und ihr zugleich neues Leben zu geben, an einem Ort, an dem die Vergangenheit auf die heutige Art zu leben trifft.",
+    "about.p3":"Wir haben die originalen Steinmauern, die massiven Holzbalken und die traditionellen Details erhalten und den Räumen zugleich modernen Komfort gegeben, mit allem, was einen guten Aufenthalt ausmacht. Draußen wollten wir dasselbe. Alte Steinmauern, ein mediterraner Garten und eine große Terrasse schaffen einen privaten Ort zum Entspannen im Freien.",
+    "about.p4":"Besuchen Sie uns und genießen Sie Geschichte, Tradition und Komfort in einer schönen mediterranen Umgebung.",
+    "about.f1":"Zimmer, jedes mit eigenem Bad","about.f2":"Steinhaus, innen renoviert",
+    "about.f3":"bis ins Zentrum von Poreč","about.f4":"Privatparkplatz am Haus",
+    "rooms.h2":"Zimmer",
+    "rooms.lead":"Zwölf Zimmer auf drei Etagen. Nackter Stein an einer Wand, Balken über dem Kopf und ein eigenes Bad in jedem Zimmer.",
+    "rooms.prev":"Voriges Zimmer","rooms.next":"Nächstes Zimmer","rooms.photoPrev":"Voriges Foto","rooms.photoNext":"Nächstes Foto",
+    "room1.name":"Doppelzimmer","room1.meta":"13 m² · ein Doppelbett",
+    "room1.body":"Ein Doppelbett vor istrischem Naturstein, ein Schreibtisch am Fenster und ein eigenes Bad mit Dusche.",
+    "room2.name":"Zweibettzimmer","room2.meta":"17 m² · zwei Einzelbetten",
+    "room2.body":"Zwei getrennte Betten unter offenen Deckenbalken, mit Schrank, Klimaanlage und eigenem Duschbad.",
+    "amen.ac":"Klimaanlage","amen.bath":"Eigenes Bad","amen.desk":"Schreibtisch","amen.tv":"Flachbild-TV","amen.wifi":"Kostenfreies WLAN",
+    "house.h2":"Haus und Garten",
+    "house.c1t":"Speiseraum","house.c1b":"Lange Tische unter offenen Balken, am Ende der alte Kamin und eine Küche zur freien Nutzung.",
+    "house.c2t":"Frühstück","house.c2b":"Istrischer Schinken, Käse aus der Gegend, Obst und Brot aus dem Ofen.",
+    "house.c3t":"Terrasse","house.c3b":"Im Schatten der Pergola, den ganzen Sommer zum Frühstück gedeckt.",
+    "house.c4t":"Garten","house.c4b":"Ummauert und bepflanzt, mit Pavillon und Grill.",
+    "house.c5t":"Aufenthaltsraum","house.c5b":"Sessel, Fernseher und die Gemeinschaftsküche ein paar Schritte weiter.",
+    "rev.label":"Fabelhaft, aus 244 Gästebewertungen","rev.link":"Auf Booking.com nachlesen",
+    "rev.q1":"„Wie immer sind wir hier sehr glücklich, es passt alles super gut.“","rev.a1":"Daniel, Schweiz",
+    "rev.q2":"„Sehr sauber und nett eingerichtet. Schöner Hinterhof zum Verweilen.“","rev.a2":"Frank, Deutschland",
+    "rev.q3":"„The historical building has a special atmosphere. Rooms & garden were spacious.“","rev.a3":"Somicha, Niederlande",
+    "close.h2":"Kommen Sie vorbei","close.sub":"Zwölf Zimmer, drei Kilometer von Poreč.",
+    "foot.map":"Auf der Karte ansehen","foot.stay":"Ihr Aufenthalt","foot.book":"Buchung","foot.direct":"Verfügbarkeit prüfen",
+    "foot.checkin":"Check-in ab 15:30","foot.checkout":"Check-out bis 10:00",
+    "foot.cancel":"Kostenfreie Stornierung","foot.pets":"Keine Haustiere",
+    "foot.photos":"Fotos der Unterkunft.",
+    "alt.hero":"Die Altstadt von Poreč bei Sonnenuntergang, vom Wasser aus gesehen",
+    "alt.house":"Das dreigeschossige Steinhaus vom Garten aus, mit grünen Fensterläden und einer Palme",
+    "alt.d1":"Doppelzimmer mit rotem Bett vor einer Steinwand",
+    "alt.d2":"Doppelzimmer mit schmiedeeisernem Bett und Schreibtisch am Fenster",
+    "alt.d3":"Doppelzimmer unter offenen Balken mit Flachbildfernseher",
+    "alt.d4":"Doppelzimmer mit Rundbogenfenster und Steinwand",
+    "alt.d5":"Doppelzimmer mit Schrank, Schreibtisch und kleinem Kühlschrank",
+    "alt.t1":"Zweibettzimmer mit zwei Betten, Schrank und Steinwand",
+    "alt.t2":"Zweibettzimmer mit grünen Decken und einem Fenster in der Steinwand",
+    "alt.t3":"Zweibettzimmer mit zwei Betten nebeneinander unter Schrägdach",
+    "alt.t4":"Zweibettzimmer mit zwei Fenstern und massiven Steinwänden",
+    "alt.t5":"Zweibettzimmer mit Balken über dem Kopf und Rundbogenfenster",
+    "alt.dining":"Der lange Speiseraum mit Holztischen, offenen Balken und dem alten Kamin",
+    "alt.breakfast":"Frühstück mit istrischem Schinken, Käse, Obst und frischem Brot",
+    "alt.terrace":"Die überdachte Pergola-Terrasse mit gedeckten Frühstückstischen",
+    "alt.garden":"Der ummauerte Garten mit Pavillon, hängenden Petunien und Grill",
+    "alt.wellnew":"Die steinerne Zisterne im Hof in der Dämmerung, neben dem Haus",
+    "alt.outdoor":"Lavendel vor der Steinmauer des Hauses in der Dämmerung",
+    "alt.lounge":"Der Aufenthaltsraum mit Sesseln und einem Fernseher in einer Steinnische"
+  }
+};
+
+const PLURALS = {
+  en:{adults:{one:"adult",other:"adults"},children:{one:"child",other:"children"},rooms:{one:"room",other:"rooms"},nights:{one:"night",other:"nights"}},
+  hr:{adults:{one:"odrasla osoba",few:"odrasle osobe",other:"odraslih osoba"},children:{one:"dijete",few:"djeteta",other:"djece"},rooms:{one:"soba",few:"sobe",other:"soba"},nights:{one:"noć",few:"noći",other:"noći"}},
+  de:{adults:{one:"Erwachsener",other:"Erwachsene"},children:{one:"Kind",other:"Kinder"},rooms:{one:"Zimmer",other:"Zimmer"},nights:{one:"Nacht",other:"Nächte"}}
+};
+const LOCALE = { en:"en-GB", hr:"hr-HR", de:"de-DE" };
+const OG_LOCALE = { en:"en_GB", hr:"hr_HR", de:"de_DE" };
+const BOOKING_LANG = { en:"en-gb", hr:"hr", de:"de" };
+const BOOKING_URL = "https://www.booking.com/hotel/hr/castello-gulici-porec.html";
+
+/* =============================================================================
+   2. Language
+============================================================================= */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+let lang = "en";
+
+function plural(key, n){
+  const forms = PLURALS[lang][key];
+  const cat = new Intl.PluralRules(LOCALE[lang]).select(n);
+  return n + " " + (forms[cat] || forms.other);
+}
+function t(key){ return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+
+function applyLang(next){
+  lang = I18N[next] ? next : "en";
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.lang = lang;
+  document.title = t("doc.title");
+  const md = $('meta[name="description"]'); if (md) md.content = t("doc.desc");
+  const ol = $('meta[property="og:locale"]'); if (ol) ol.content = OG_LOCALE[lang];
+  const ot = $('meta[property="og:title"]'); if (ot) ot.content = t("doc.title");
+  const od = $('meta[property="og:description"]'); if (od) od.content = t("doc.desc");
+
+  $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-alt]").forEach(el => { el.alt = t(el.dataset.i18nAlt); });
+  $$("[data-i18n-aria-label]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAriaLabel)); });
+
+  $$("[data-setlang]").forEach(b => b.setAttribute("aria-current", String(b.dataset.setlang === lang)));
+
+  try { localStorage.setItem("cg-lang", lang); } catch (e) {}
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  history.replaceState(null, "", url);
+
+  Booking.refresh();
+  Cal.render();
+  Lightbox.relabel();
+}
+
+function initLang(){
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  let stored = null;
+  try { stored = localStorage.getItem("cg-lang"); } catch (e) {}
+  const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+  applyLang(fromUrl || stored || (I18N[nav] ? nav : "en"));
+}
+
+/* =============================================================================
+   3. Navigation
+============================================================================= */
+const nav = $("#nav"), sentinel = $("#navSentinel"), sheet = $("#sheet"), burger = $("#burger");
+
+new IntersectionObserver(([e]) => {
+  nav.classList.toggle("is-solid", !e.isIntersecting);
+  nav.classList.toggle("is-hero", e.isIntersecting);
+}, { rootMargin: "-64px 0px 0px 0px" }).observe(sentinel);
+
+function openSheet(){
+  sheet.setAttribute("open", "");
+  burger.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+  const first = $("a, button", sheet); if (first) first.focus();
+}
+function closeSheet(){
+  if (!sheet.hasAttribute("open")) return;
+  sheet.removeAttribute("open");
+  burger.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
+burger.addEventListener("click", () => sheet.hasAttribute("open") ? closeSheet() : openSheet());
+$("#sheetClose").addEventListener("click", () => { closeSheet(); burger.focus(); });
+$$("#sheet a").forEach(a => a.addEventListener("click", closeSheet));
+
+/* =============================================================================
+   4. Reveals
+============================================================================= */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+if (reduce.matches) {
+  $$(".reveal").forEach(el => el.classList.add("is-in"));
+} else {
+  const ro = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); obs.unobserve(e.target); } });
+  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+  $$(".reveal").forEach(el => ro.observe(el));
+}
+
+/* =============================================================================
+   5. Date range picker
+============================================================================= */
+const DAY = 86400000;
+const iso  = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const midn = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const today = midn(new Date());
+
+const Cal = {
+  cursor: new Date(today.getFullYear(), today.getMonth(), 1),
+  from: null, to: null, phase: "from", open: false,
+  pop: $("#calPop"),
+
+  monthLabel(d){ return new Intl.DateTimeFormat(LOCALE[lang], { month: "long", year: "numeric" }).format(d); },
+  dayLabel(d){ return new Intl.DateTimeFormat(LOCALE[lang], { weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(d); },
+  short(d){ return new Intl.DateTimeFormat(LOCALE[lang], { day:"numeric", month:"short" }).format(d); },
+
+  weekdays(){
+    // Monday first, which is the convention in all three locales here.
+    const base = new Date(2024, 0, 1); // a Monday
+    return Array.from({ length: 7 }, (_, i) =>
+      new Intl.DateTimeFormat(LOCALE[lang], { weekday: "short" }).format(new Date(base.getTime() + i * DAY)));
+  },
+
+  render(){
+    const wd = this.weekdays();
+    [["#dow1","#grid1","#calT1",0],["#dow2","#grid2","#calT2",1]].forEach(([dowSel, gridSel, titleSel, offset]) => {
+      const month = new Date(this.cursor.getFullYear(), this.cursor.getMonth() + offset, 1);
+      $(titleSel).textContent = this.monthLabel(month);
+      $(dowSel).innerHTML = wd.map(w => `<span>${w}</span>`).join("");
+      $(gridSel).innerHTML = this.cells(month);
+    });
+    $("#calPrev").disabled = this.cursor <= new Date(today.getFullYear(), today.getMonth(), 1);
+    $("#calHint").textContent = this.phase === "from" ? t("bk.hint_in") : t("bk.hint_out");
+  },
+
+  cells(month){
+    const first = new Date(month.getFullYear(), month.getMonth(), 1);
+    const lead = (first.getDay() + 6) % 7; // shift Sunday=0 to Monday-first
+    const total = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+    let html = "";
+    for (let i = 0; i < lead; i++) html += `<span class="day" data-empty="true" role="presentation"></span>`;
+    for (let d = 1; d <= total; d++) {
+      const date = new Date(month.getFullYear(), month.getMonth(), d);
+      const past = date < today;
+      const edge = (this.from && +date === +this.from) || (this.to && +date === +this.to);
+      const inRange = this.from && this.to && date > this.from && date < this.to;
+      html += `<button type="button" class="day" role="gridcell" data-d="${iso(date)}"`
+        + (past ? " disabled" : "")
+        + (edge ? ' data-edge="true"' : "")
+        + (inRange ? ' data-in="true"' : "")
+        + ` aria-label="${this.dayLabel(date)}"${edge ? ' aria-selected="true"' : ""}>${d}</button>`;
+    }
+    return html;
+  },
+
+  pick(isoStr){
+    const [y, m, d] = isoStr.split("-").map(Number);
+    const date = new Date(y, m - 1, d);
+    if (this.phase === "from" || !this.from || date <= this.from) {
+      this.from = date; this.to = null; this.phase = "to";
+    } else {
+      this.to = date; this.phase = "from";
+    }
+    this.render();
+    Booking.refresh();
+    if (this.from && this.to) setTimeout(() => this.close(), 160);
+  },
+
+  clear(){ this.from = this.to = null; this.phase = "from"; this.render(); Booking.refresh(); },
+
+  openFor(which, trigger){
+    this.phase = which;
+    this.trigger = trigger;
+    if (this.from) this.cursor = new Date(this.from.getFullYear(), this.from.getMonth(), 1);
+    this.pop.dataset.open = "true";
+    this.open = true;
+    $("#btnIn").setAttribute("aria-expanded", String(which === "from"));
+    $("#btnOut").setAttribute("aria-expanded", String(which === "to"));
+    this.render();
+    const target = $(".day[data-edge='true']", this.pop) || $(".day:not([disabled]):not([data-empty])", this.pop);
+    if (target) target.focus();
+  },
+
+  close(){
+    if (!this.open) return;
+    this.pop.dataset.open = "false";
+    this.open = false;
+    $("#btnIn").setAttribute("aria-expanded", "false");
+    $("#btnOut").setAttribute("aria-expanded", "false");
+    if (this.trigger) this.trigger.focus();
+  },
+
+  move(from, days){
+    const [y, m, d] = from.split("-").map(Number);
+    const next = new Date(y, m - 1, d + days);
+    const firstShown = new Date(this.cursor.getFullYear(), this.cursor.getMonth(), 1);
+    const lastShown  = new Date(this.cursor.getFullYear(), this.cursor.getMonth() + 2, 0);
+    if (next < firstShown || next > lastShown) {
+      this.cursor = new Date(next.getFullYear(), next.getMonth(), 1);
+      this.render();
+    }
+    const el = $(`.day[data-d="${iso(next)}"]`, this.pop);
+    if (el && !el.disabled) el.focus();
+  }
+};
+
+$("#btnIn").addEventListener("click", e => Cal.open && Cal.phase === "from" ? Cal.close() : Cal.openFor("from", e.currentTarget));
+$("#btnOut").addEventListener("click", e => Cal.open && Cal.phase === "to" ? Cal.close() : Cal.openFor("to", e.currentTarget));
+$("#calPrev").addEventListener("click", () => { Cal.cursor = new Date(Cal.cursor.getFullYear(), Cal.cursor.getMonth() - 1, 1); Cal.render(); });
+$("#calNext").addEventListener("click", () => { Cal.cursor = new Date(Cal.cursor.getFullYear(), Cal.cursor.getMonth() + 1, 1); Cal.render(); });
+$("#calClear").addEventListener("click", () => Cal.clear());
+
+Cal.pop.addEventListener("click", e => {
+  const day = e.target.closest(".day[data-d]");
+  if (day && !day.disabled) Cal.pick(day.dataset.d);
+});
+Cal.pop.addEventListener("keydown", e => {
+  const day = e.target.closest(".day[data-d]");
+  if (!day) return;
+  const step = { ArrowLeft:-1, ArrowRight:1, ArrowUp:-7, ArrowDown:7 }[e.key];
+  if (step) { e.preventDefault(); Cal.move(day.dataset.d, step); }
+});
+
+/* =============================================================================
+   6. Guests
+============================================================================= */
+const Guests = {
+  adults: 2, children: 0, rooms: 1,
+  limits: { adults:[1,12], children:[0,8], rooms:[1,6] },
+  pop: $("#gPop"), open: false,
+  bump(key, delta){
+    const [min, max] = this.limits[key];
+    this[key] = Math.min(max, Math.max(min, this[key] + delta));
+    this.sync();
+  },
+  sync(){
+    $("#nAdults").textContent = this.adults;
+    $("#nChildren").textContent = this.children;
+    $("#nRooms").textContent = this.rooms;
+    $$("[data-step]").forEach(b => {
+      const k = b.dataset.step, d = Number(b.dataset.d), [min, max] = this.limits[k];
+      b.disabled = d < 0 ? this[k] <= min : this[k] >= max;
+    });
+    Booking.refresh();
+  },
+  toggle(){
+    this.open = !this.open;
+    this.pop.dataset.open = String(this.open);
+    $("#btnG").setAttribute("aria-expanded", String(this.open));
+    if (this.open) { const f = $("button", this.pop); if (f) f.focus(); }
+  },
+  close(){ if (!this.open) return; this.open = false; this.pop.dataset.open = "false"; $("#btnG").setAttribute("aria-expanded", "false"); }
+};
+$("#btnG").addEventListener("click", () => Guests.toggle());
+$$("[data-step]").forEach(b => b.addEventListener("click", () => Guests.bump(b.dataset.step, Number(b.dataset.d))));
+
+/* =============================================================================
+   6b. Room type
+============================================================================= */
+const RoomType = {
+  value: "any",
+  /* Booking.com room ids for this property, read off the listing. They let the
+     deeplink open on the right room row. If the owner reworks the room setup
+     these change; the link still works without them, it just lands on the top
+     of the page. */
+  bookingRoomId: { double: "112518704", twin: "112518718" },
+  labelKey: { any: "bk.anyroom", double: "room1.name", twin: "room2.name" },
+  pop: $("#rPop"), open: false,
+
+  set(v){
+    this.value = this.labelKey[v] ? v : "any";
+    $$("[data-room]", this.pop).forEach(b => b.setAttribute("aria-checked", String(b.dataset.room === this.value)));
+    Booking.refresh();
+  },
+  toggle(){
+    this.open = !this.open;
+    this.pop.dataset.open = String(this.open);
+    $("#btnR").setAttribute("aria-expanded", String(this.open));
+    if (this.open) { const c = $('[aria-checked="true"]', this.pop); if (c) c.focus(); }
+  },
+  close(){ if (!this.open) return; this.open = false; this.pop.dataset.open = "false"; $("#btnR").setAttribute("aria-expanded", "false"); }
+};
+$("#btnR").addEventListener("click", () => RoomType.toggle());
+$$("[data-room]", RoomType.pop).forEach(b => b.addEventListener("click", () => {
+  RoomType.set(b.dataset.room);
+  RoomType.close();
+  $("#btnR").focus();
+}));
+RoomType.pop.addEventListener("keydown", e => {
+  const step = { ArrowUp:-1, ArrowLeft:-1, ArrowDown:1, ArrowRight:1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  const list = $$("[data-room]", RoomType.pop);
+  const i = list.findIndex(b => b === document.activeElement);
+  const next = list[(i + step + list.length) % list.length];
+  next.focus();
+  RoomType.set(next.dataset.room);
+});
+
+/* a room card sends its own type along when it jumps to the form */
+$$("[data-room-pick]").forEach(a => a.addEventListener("click", () => RoomType.set(a.dataset.roomPick)));
+
+document.addEventListener("click", e => {
+  if (Cal.open && !e.target.closest("#calPop, #btnIn, #btnOut")) Cal.close();
+  if (Guests.open && !e.target.closest("#gPop, #btnG")) Guests.close();
+  if (RoomType.open && !e.target.closest("#rPop, #btnR")) RoomType.close();
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (Cal.open) Cal.close();
+  else if (Guests.open) { Guests.close(); $("#btnG").focus(); }
+  else if (RoomType.open) { RoomType.close(); $("#btnR").focus(); }
+  else closeSheet();
+});
+
+/* =============================================================================
+   7. Booking. One adapter, one integration point.
+============================================================================= */
+window.CG = window.CG || {};
+const Booking = {
+  /* 'deeplink' hands the chosen dates to the existing Booking.com listing.
+     Swap to 'iframe' once a real engine (Phobs, SiteMinder, ...) is mounted in
+     #booking-engine-mount, or to 'api' to post the query somewhere yourself.
+     Only submit() below has to change. */
+  adapter: "deeplink",
+
+  setAdapter(name){
+    this.adapter = name;
+    const mount = $("#booking-engine-mount");
+    if (name === "iframe" && mount) mount.hidden = false;
+  },
+
+  state(){
+    return {
+      checkin: Cal.from ? iso(Cal.from) : null,
+      checkout: Cal.to ? iso(Cal.to) : null,
+      adults: Guests.adults, children: Guests.children, rooms: Guests.rooms,
+      roomType: RoomType.value,            // 'any' | 'double' | 'twin'
+      lang
+    };
+  },
+
+  refresh(){
+    const inEl = $("#valIn"), outEl = $("#valOut"), gEl = $("#valG");
+    inEl.textContent  = Cal.from ? Cal.short(Cal.from) : t("bk.pick");
+    outEl.textContent = Cal.to   ? Cal.short(Cal.to)   : t("bk.pick");
+    inEl.dataset.empty  = String(!Cal.from);
+    outEl.dataset.empty = String(!Cal.to);
+
+    const parts = [plural("adults", Guests.adults)];
+    if (Guests.children > 0) parts.push(plural("children", Guests.children));
+    parts.push(plural("rooms", Guests.rooms));
+    gEl.textContent = parts.join(", ");
+
+    const rEl = $("#valR");
+    rEl.textContent = t(RoomType.labelKey[RoomType.value]);
+    rEl.dataset.empty = String(RoomType.value === "any");
+
+    if (Cal.from && Cal.to) {
+      const nights = Math.round((Cal.to - Cal.from) / DAY);
+      $("#bookLive").textContent =
+        `${Cal.short(Cal.from)} ${Cal.short(Cal.to)}, ${plural("nights", nights)}, ${rEl.textContent}`;
+    }
+    $("#fIn").classList.remove("has-error");
+    $("#fOut").classList.remove("has-error");
+  },
+
+  validate(){
+    let ok = true;
+    if (!Cal.from || !Cal.to) { $("#fIn").classList.add("has-error"); ok = false; }
+    else if (Cal.to <= Cal.from) { $("#fOut").classList.add("has-error"); ok = false; }
+    return ok;
+  },
+
+  submit(s){
+    if (this.adapter === "iframe") {
+      const mount = $("#booking-engine-mount");
+      if (mount) mount.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "center" });
+      return;
+    }
+    const url = new URL(BOOKING_URL);
+    url.searchParams.set("checkin", s.checkin);
+    url.searchParams.set("checkout", s.checkout);
+    url.searchParams.set("group_adults", s.adults);
+    url.searchParams.set("group_children", s.children);
+    url.searchParams.set("no_rooms", s.rooms);
+    url.searchParams.set("selected_currency", "EUR");
+    url.searchParams.set("lang", BOOKING_LANG[s.lang]);
+    // opens the listing scrolled to that room; an unknown id is simply ignored
+    const rd = RoomType.bookingRoomId[s.roomType];
+    if (rd) url.hash = "RD" + rd;
+    window.open(url.toString(), "_blank", "noopener");
+  }
+};
+window.CG.booking = Booking;
+
+$("#bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!Booking.validate()) {
+    const bad = $(".has-error .picker");
+    if (bad) bad.focus();
+    return;
+  }
+  const btn = $("#bookSubmit");
+  btn.disabled = true;
+  $("#bookLive").textContent = t("bk.sending");
+  Booking.submit(Booking.state());
+  setTimeout(() => { btn.disabled = false; }, 900);
+});
+
+Guests.sync();
+RoomType.set("any");
+Cal.render();
+
+/* =============================================================================
+   8. Rooms carousel, with a photo carousel inside each room
+============================================================================= */
+/* Positions are measured against the track's own box rather than offsetLeft.
+   offsetLeft is relative to the nearest positioned ancestor, which for these
+   tracks is the document body, so it does not line up with scrollLeft. */
+function carousel(track, prevBtn, nextBtn, onIndex){
+  const items = () => Array.from(track.children).filter(el => el.nodeType === 1);
+  const offsets = () => {
+    const base = track.getBoundingClientRect().left - track.scrollLeft;
+    return items().map(el => el.getBoundingClientRect().left - base);
+  };
+  const index = () => {
+    const list = offsets();
+    let best = 0, dist = Infinity;
+    list.forEach((left, i) => {
+      const d = Math.abs(left - track.scrollLeft);
+      if (d < dist) { dist = d; best = i; }
+    });
+    return best;
+  };
+  const go = dir => {
+    const list = offsets();
+    const next = Math.min(list.length - 1, Math.max(0, index() + dir));
+    track.scrollTo({ left: list[next], behavior: reduce.matches ? "auto" : "smooth" });
+  };
+  const sync = () => {
+    const i = index(), n = items().length;
+    // a track that cannot scroll has nothing to page through
+    const scrollable = track.scrollWidth - track.clientWidth > 1;
+    if (prevBtn) prevBtn.disabled = !scrollable || i <= 0;
+    if (nextBtn) nextBtn.disabled = !scrollable || i >= n - 1;
+    if (onIndex) onIndex(i, n);
+  };
+  if (prevBtn) prevBtn.addEventListener("click", () => go(-1));
+  if (nextBtn) nextBtn.addEventListener("click", () => go(1));
+  track.addEventListener("scroll", () => {
+    clearTimeout(track._t);
+    track._t = setTimeout(sync, 90);
+  }, { passive: true });
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft")  { e.preventDefault(); go(-1); }
+  });
+  addEventListener("resize", () => { clearTimeout(track._r); track._r = setTimeout(sync, 150); });
+  sync();
+  return { sync };
+}
+
+const roomTrack = $("#roomTrack");
+const roomBars = $("#roomBars");
+carousel(roomTrack, $("#roomPrev"), $("#roomNext"), (i, n) => {
+  if (roomBars.children.length !== n) {
+    roomBars.innerHTML = Array.from({ length: n }, () => "<i></i>").join("");
+  }
+  Array.from(roomBars.children).forEach((b, k) => b.dataset.on = String(k === i));
+  const name = roomTrack.children[i]?.querySelector("h3");
+  if (name) $("#roomLive").textContent = `${name.textContent} (${i + 1}/${n})`;
+});
+
+$$("[data-gal]").forEach(gal => {
+  const track = $("[data-gal-track]", gal);
+  const bars  = $("[data-gal-bars]", gal);
+  const count = track.children.length;
+  bars.innerHTML = Array.from({ length: count }, () => "<i></i>").join("");
+  carousel(track, $("[data-gal-prev]", gal), $("[data-gal-next]", gal), i => {
+    Array.from(bars.children).forEach((b, n) => b.dataset.on = String(n === i));
+  });
+  track.tabIndex = 0;
+});
+
+/* =============================================================================
+   9. Lightbox. Click a photo, it opens full size with its caption on the image.
+   Every trigger is built here rather than in the markup, so nothing on the page
+   looks clickable when the script has not run.
+============================================================================= */
+function bestSrc(img){
+  const set = img.getAttribute("srcset");
+  if (!set) return img.currentSrc || img.src;
+  let best = { w: 0, url: img.src };
+  set.split(",").forEach(part => {
+    const [url, d] = part.trim().split(/\s+/);
+    const w = parseInt(d, 10) || 0;
+    if (w > best.w) best = { w, url };
+  });
+  return best.url;
+}
+
+const Lightbox = {
+  dlg: $("#lb"), groups: [], gi: 0, ii: 0, lastFocus: null, labels: [],
+
+  add(items, cap){ this.groups.push({ items, cap }); return this.groups.length - 1; },
+
+  open(gi, ii){
+    this.gi = gi; this.ii = ii;
+    this.lastFocus = document.activeElement;
+    this.render();
+    if (!this.dlg.open) this.dlg.showModal();
+    document.body.style.overflow = "hidden";
+    $("#lbNext").focus();
+  },
+  close(){ if (this.dlg.open) this.dlg.close(); },
+
+  go(d){
+    const g = this.groups[this.gi];
+    const next = this.ii + d;
+    if (next < 0 || next >= g.items.length) return;
+    this.ii = next;
+    this.render();
+  },
+
+  render(){
+    const g = this.groups[this.gi];
+    const src = g.items[this.ii];
+    const img = $("#lbImg");
+    img.src = bestSrc(src);
+    img.alt = src.alt;
+    const cap = g.cap(this.ii);
+    $("#lbT").textContent = cap.title;
+    $("#lbS").textContent = cap.sub;
+    const bars = $("#lbBars");
+    if (bars.children.length !== g.items.length) {
+      bars.innerHTML = g.items.map(() => "<i></i>").join("");
+    }
+    Array.from(bars.children).forEach((b, i) => b.dataset.on = String(i === this.ii));
+    $("#lbPrev").disabled = this.ii <= 0;
+    $("#lbNext").disabled = this.ii >= g.items.length - 1;
+    $("#lbLive").textContent = `${cap.title} (${this.ii + 1}/${g.items.length})`;
+  },
+
+  /* composed labels are not plain data-i18n strings, so they are rebuilt by hand */
+  relabel(){
+    this.labels.forEach(fn => fn());
+    if (this.dlg.open) this.render();
+  }
+};
+
+$("#lbClose").addEventListener("click", () => Lightbox.close());
+$("#lbPrev").addEventListener("click", () => Lightbox.go(-1));
+$("#lbNext").addEventListener("click", () => Lightbox.go(1));
+Lightbox.dlg.addEventListener("click", e => {
+  if (e.target === Lightbox.dlg || e.target.classList.contains("lb__in")) Lightbox.close();
+});
+Lightbox.dlg.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { e.preventDefault(); Lightbox.go(1); }
+  if (e.key === "ArrowLeft")  { e.preventDefault(); Lightbox.go(-1); }
+});
+Lightbox.dlg.addEventListener("close", () => {
+  document.body.style.overflow = "";
+  if (Lightbox.lastFocus) Lightbox.lastFocus.focus();
+});
+let lbTouch = null;
+Lightbox.dlg.addEventListener("touchstart", e => { lbTouch = e.touches[0].clientX; }, { passive: true });
+Lightbox.dlg.addEventListener("touchend", e => {
+  if (lbTouch === null) return;
+  const dx = e.changedTouches[0].clientX - lbTouch;
+  lbTouch = null;
+  if (Math.abs(dx) > 50) Lightbox.go(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+function initLightbox(){
+  // one group per room gallery
+  $$("[data-gal]").forEach(gal => {
+    const room = gal.closest(".room");
+    const imgs = $$("[data-gal-track] img", gal);
+    const gi = Lightbox.add(imgs, () => ({
+      title: $("h3", room).textContent,
+      sub: $(".room__meta", room).textContent
+    }));
+    imgs.forEach((im, i) => im.addEventListener("click", () => Lightbox.open(gi, i)));
+
+    // a single keyboard-reachable control per gallery, opening on the visible photo
+    const zoom = document.createElement("button");
+    zoom.type = "button";
+    zoom.className = "carbtn gal__zoom";
+    zoom.innerHTML = '<svg aria-hidden="true"><use href="#expand"/></svg>';
+    const vh = document.createElement("span");
+    vh.className = "vh";
+    zoom.appendChild(vh);
+    Lightbox.labels.push(() => { vh.textContent = t("lb.zoom"); });
+    zoom.addEventListener("click", () => {
+      const track = $("[data-gal-track]", gal);
+      const base = track.getBoundingClientRect().left - track.scrollLeft;
+      let best = 0, dist = Infinity;
+      imgs.forEach((im, i) => {
+        const d = Math.abs((im.getBoundingClientRect().left - base) - track.scrollLeft);
+        if (d < dist) { dist = d; best = i; }
+      });
+      Lightbox.open(gi, best);
+    });
+    gal.appendChild(zoom);
+  });
+
+  // the house and garden grid is one group
+  const cells = $$(".bento .cell");
+  if (cells.length) {
+    const gi = Lightbox.add(cells.map(c => $("img", c)), i => ({
+      title: $("h3", cells[i]).textContent,
+      sub: $("p", cells[i]).textContent
+    }));
+    cells.forEach((cell, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cell__open";
+      b.addEventListener("click", () => Lightbox.open(gi, i));
+      Lightbox.labels.push(() => b.setAttribute("aria-label", `${t("lb.view")}: ${$("h3", cell).textContent}`));
+      cell.appendChild(b);
+    });
+  }
+
+  // the three photographs in the about section
+  const pics = [$(".about__media picture"), ...$$(".about__pair picture")].filter(Boolean);
+  if (pics.length) {
+    const imgs = pics.map(p => $("img", p));
+    const gi = Lightbox.add(imgs, i => ({ title: t("about.kicker"), sub: imgs[i].alt }));
+    pics.forEach((pic, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "lbtn";
+      pic.parentNode.insertBefore(b, pic);
+      b.appendChild(pic);
+      b.addEventListener("click", () => Lightbox.open(gi, i));
+      Lightbox.labels.push(() => b.setAttribute("aria-label", `${t("lb.view")}: ${imgs[i].alt}`));
+    });
+  }
+}
+
+initLightbox();
+initLang();
+$$("[data-setlang]").forEach(b => b.addEventListener("click", () => {
+  applyLang(b.dataset.setlang);
+  closeSheet();
+}));
+
+$("#yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

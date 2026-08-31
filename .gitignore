@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.shots/
+out/
+next-env.d.ts
+photos/source/
+
+# build + tool state
+tsconfig.tsbuildinfo
+.claude/
+.DS_Store
