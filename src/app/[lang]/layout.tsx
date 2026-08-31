@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { LANGS, OG_LOCALE, isLang, makeT } from "@/lib/i18n";
+import { LANGS, OG_LOCALE, isLang, makeT, type Lang } from "@/lib/i18n";
 import { PROPERTY } from "@/lib/content";
 import { LightboxProvider } from "@/components/Lightbox";
 import "../globals.css";
@@ -52,18 +52,24 @@ export async function generateMetadata({
 }
 
 /**
- * The latin-ext files are preloaded alongside the latin ones because the
- * property's own name carries a latin-ext codepoint: "Poreč" (U+010D) appears
- * in the title and hero alt text of every language, not just Croatian. Leaving
- * them to be discovered from the stylesheet costs a second round trip and a
- * visible reflow in the h1.
+ * Preload only what the first screen actually paints, because every preloaded
+ * byte competes with the hero photograph, which is the LCP element.
+ *
+ * The hero headline and the wordmark are EB Garamond and are pure latin in all
+ * three languages ("Istria beyond time", "Istra izvan vremena", "Istrien
+ * jenseits der Zeit", "Castello Gulich"), so eb-garamond-latin-ext — 114 kB, by
+ * far the largest of the four — is never preloaded: nothing above the fold
+ * needs it, and the about copy and footer that do can pick it up from the
+ * stylesheet under font-display: swap.
+ *
+ * The nav and buttons are Archivo. Only Croatian puts a latin-ext codepoint up
+ * there, in "Kuća", so /hr alone also preloads archivo-latin-ext.
  */
-const FONTS = [
-  "/fonts/eb-garamond-latin.woff2",
-  "/fonts/eb-garamond-latin-ext.woff2",
-  "/fonts/archivo-latin.woff2",
-  "/fonts/archivo-latin-ext.woff2",
-];
+const FONTS = ["/fonts/eb-garamond-latin.woff2", "/fonts/archivo-latin.woff2"];
+
+const FONTS_EXTRA: Partial<Record<Lang, string[]>> = {
+  hr: ["/fonts/archivo-latin-ext.woff2"],
+};
 
 export default async function RootLayout({
   children,
@@ -108,7 +114,7 @@ export default async function RootLayout({
   return (
     <html lang={lang}>
       <head>
-        {FONTS.map((href) => (
+        {[...FONTS, ...(FONTS_EXTRA[lang] ?? [])].map((href) => (
           <link key={href} rel="preload" as="font" type="font/woff2" href={href} crossOrigin="anonymous" />
         ))}
         <script
