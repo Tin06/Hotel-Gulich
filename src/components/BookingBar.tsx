@@ -28,6 +28,10 @@ export function BookingBar({ lang, s }: { lang: Lang; s: BookingStrings }) {
   const [roomType, setRoomType] = useState<RoomId | "any">("any");
   const [openPop, setOpenPop] = useState<null | "cal" | "guests" | "room">(null);
   const [phase, setPhase] = useState<Phase>("from");
+  // which field the calendar hangs off. Tracked separately from `phase` so the
+  // popover stays under the control the visitor actually clicked instead of
+  // hopping to the other column as the phase advances mid-pick.
+  const [calAnchor, setCalAnchor] = useState<Phase>("from");
   const [error, setError] = useState<null | "dates" | "order">(null);
   const [busy, setBusy] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
@@ -71,6 +75,12 @@ export function BookingBar({ lang, s }: { lang: Lang; s: BookingStrings }) {
     [phase, from],
   );
 
+  const openCal = (anchor: Phase, nextPhase: Phase) => {
+    setPhase(nextPhase);
+    setCalAnchor(anchor);
+    setOpenPop(openPop === "cal" ? null : "cal");
+  };
+
   const roomLabel =
     roomType === "any" ? s.anyroom : roomType === "double" ? s.doubleName : s.twinName;
 
@@ -95,6 +105,15 @@ export function BookingBar({ lang, s }: { lang: Lang; s: BookingStrings }) {
     setTimeout(() => setBusy(false), 900);
   }
 
+  const calendar =
+    openPop === "cal" ? (
+      <Calendar
+        lang={lang} s={s} from={from} to={to} phase={phase}
+        onPick={pickDay}
+        onClear={() => { setFrom(null); setTo(null); setPhase("from"); }}
+      />
+    ) : null;
+
   return (
     <section id="book" aria-labelledby="book-h" className="relative z-20 -mt-10 tablet:-mt-14 laptop:-mt-20">
       <div className={wrap}>
@@ -111,34 +130,29 @@ export function BookingBar({ lang, s }: { lang: Lang; s: BookingStrings }) {
             <Field label={s.checkin} error={error === "dates" ? s.errDates : null}>
               <button
                 type="button"
-                aria-expanded={openPop === "cal" && phase === "from"}
+                aria-expanded={openPop === "cal" && calAnchor === "from"}
                 aria-haspopup="dialog"
-                onClick={() => { setPhase("from"); setOpenPop(openPop === "cal" ? null : "cal"); }}
+                onClick={() => openCal("from", "from")}
                 className={picker}
               >
                 <Value empty={!from}>{from ? fmt.format(from) : s.pick}</Value>
                 <CalendarIcon className="size-[15px] shrink-0 text-muted" />
               </button>
+              {calAnchor === "from" && calendar}
             </Field>
 
             <Field label={s.checkout} error={error === "order" ? s.errOrder : null}>
               <button
                 type="button"
-                aria-expanded={openPop === "cal" && phase === "to"}
+                aria-expanded={openPop === "cal" && calAnchor === "to"}
                 aria-haspopup="dialog"
-                onClick={() => { setPhase(from ? "to" : "from"); setOpenPop(openPop === "cal" ? null : "cal"); }}
+                onClick={() => openCal("to", from ? "to" : "from")}
                 className={picker}
               >
                 <Value empty={!to}>{to ? fmt.format(to) : s.pick}</Value>
                 <CalendarIcon className="size-[15px] shrink-0 text-muted" />
               </button>
-              {openPop === "cal" && (
-                <Calendar
-                  lang={lang} s={s} from={from} to={to} phase={phase}
-                  onPick={pickDay}
-                  onClear={() => { setFrom(null); setTo(null); setPhase("from"); }}
-                />
-              )}
+              {calAnchor === "to" && calendar}
             </Field>
 
             <Field label={s.guests}>
@@ -226,7 +240,9 @@ export function BookingBar({ lang, s }: { lang: Lang; s: BookingStrings }) {
 
 function Field({ label, error, children }: { label: string; error?: string | null; children: React.ReactNode }) {
   return (
-    <div className={cx("relative flex min-w-0 flex-col gap-2", error && "[&_button]:border-accent-hi")}>
+    // the error tint is scoped to the field's own picker with `>`, so it cannot
+    // bleed into the calendar's day cells when the popover hangs off this field
+    <div className={cx("relative flex min-w-0 flex-col gap-2", error && "[&>button]:border-accent-hi")}>
       <span data-t="field-label" className={fieldLabel}>{label}</span>
       {children}
       {error && <span className="text-[0.78rem] font-semibold text-accent-hi">{error}</span>}
@@ -270,6 +286,18 @@ function StepBtn({ children, onClick, disabled, label }: { children: React.React
   );
 }
 
+/** Splits a month into calendar weeks, padded so every week has seven cells. */
+function weeksOf(month: Date) {
+  const lead = (month.getDay() + 6) % 7; // Monday-first, matching all three locales
+  const total = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  const cells: (Date | null)[] = [
+    ...Array.from({ length: lead }, () => null),
+    ...Array.from({ length: total }, (_, n) => new Date(month.getFullYear(), month.getMonth(), n + 1)),
+  ];
+  while (cells.length % 7) cells.push(null);
+  return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
+}
+
 /** Two months side by side on laptop, one stacked column on a phone. */
 function Calendar({
   lang, s, from, to, phase, onPick, onClear,
@@ -282,6 +310,28 @@ function Calendar({
     from ? new Date(from.getFullYear(), from.getMonth(), 1) : new Date(today.getFullYear(), today.getMonth(), 1),
   );
   const popRef = useRef<HTMLDivElement>(null);
+
+  // Only the months actually on screen are rendered. Rendering the second one
+  // behind `hidden` would let arrow-key navigation target a display:none cell,
+  // where .focus() is a no-op and the visitor is dropped out of the calendar.
+  const [twoUp, setTwoUp] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 64rem)");
+    const sync = () => setTwoUp(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const offsets = twoUp ? [0, 1] : [0];
+
+  // focus is moved in an effect rather than a rAF so it always runs after the
+  // month it targets has actually been committed to the DOM
+  const [focusDay, setFocusDay] = useState<string | null>(null);
+  useEffect(() => {
+    if (!focusDay) return;
+    popRef.current?.querySelector<HTMLButtonElement>(`[data-d="${focusDay}"]:not(:disabled)`)?.focus();
+    setFocusDay(null);
+  }, [focusDay]);
 
   const monthName = useMemo(
     () => new Intl.DateTimeFormat(LOCALE[lang], { month: "long", year: "numeric" }),
@@ -301,11 +351,9 @@ function Calendar({
     const [y, m, d] = isoStr.split("-").map(Number);
     const next = new Date(y, m - 1, d + days);
     const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
-    const last = new Date(cursor.getFullYear(), cursor.getMonth() + 2, 0);
+    const last = new Date(cursor.getFullYear(), cursor.getMonth() + offsets.length, 0);
     if (next < first || next > last) setCursor(new Date(next.getFullYear(), next.getMonth(), 1));
-    requestAnimationFrame(() => {
-      popRef.current?.querySelector<HTMLButtonElement>(`[data-d="${iso(next)}"]:not(:disabled)`)?.focus();
-    });
+    setFocusDay(iso(next));
   };
 
   return (
@@ -323,13 +371,12 @@ function Calendar({
       }}
     >
       <div className="flex flex-col gap-6 laptop:flex-row laptop:gap-7">
-        {[0, 1].map((offset) => {
+        {offsets.map((offset) => {
           const month = new Date(cursor.getFullYear(), cursor.getMonth() + offset, 1);
-          const lead = (month.getDay() + 6) % 7;
-          const total = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
           const atStart = cursor <= new Date(today.getFullYear(), today.getMonth(), 1);
+          const isLastShown = offset === offsets.length - 1;
           return (
-            <div key={offset} className={cx("laptop:min-w-[246px]", offset === 1 && "max-laptop:hidden")}>
+            <div key={offset} className="laptop:min-w-[246px]">
               <div className="mb-3 flex items-center justify-between">
                 {offset === 0 ? (
                   <button type="button" disabled={atStart} onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))} className={cx(carBtn, "size-8")}>
@@ -337,46 +384,56 @@ function Calendar({
                   </button>
                 ) : <span className="size-8" />}
                 <span className="font-serif text-[1.15rem] capitalize">{monthName.format(month)}</span>
-                {/* one month shows on a phone, two side by side from laptop up,
-                    so the forward control belongs to whichever is last visible */}
+                {/* the forward control belongs to whichever month is last shown */}
                 <button
                   type="button"
                   onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))}
-                  className={cx(carBtn, "size-8", offset === 0 && "laptop:invisible")}
+                  className={cx(carBtn, "size-8", !isLastShown && "invisible")}
                 >
                   <ArrowRight className="size-4" /><span className={vh}>{s.nextmonth}</span>
                 </button>
               </div>
-              <div className="grid grid-cols-7">
-                {weekdays.map((w) => (
-                  <span key={w} className="pb-[0.35rem] text-center text-[0.66rem] uppercase tracking-[0.08em] text-muted">{w}</span>
+              {/* one grid per month, with real rows: a role="grid" whose cells
+                  are not wrapped in role="row" is an invalid structure screen
+                  readers cannot navigate. Each row carries its own seven-column
+                  grid, so the layout holds without display:contents — which is
+                  unreliable for elements that must stay in the a11y tree. */}
+              <div role="grid" aria-label={monthName.format(month)}>
+                <div role="row" className="grid grid-cols-7">
+                  {weekdays.map((w, i) => (
+                    <span key={i} role="columnheader" className="pb-[0.35rem] text-center text-[0.66rem] uppercase tracking-[0.08em] text-muted">
+                      {w}
+                    </span>
+                  ))}
+                </div>
+                {weeksOf(month).map((week, w) => (
+                  <div key={w} role="row" className="grid grid-cols-7">
+                    {week.map((date, d) => {
+                      if (!date) return <span key={d} role="gridcell" />;
+                      const past = date < today;
+                      const edge = (from && +date === +from) || (to && +date === +to);
+                      const inRange = from && to && date > from && date < to;
+                      return (
+                        <button
+                          key={d}
+                          type="button" role="gridcell"
+                          data-d={iso(date)} disabled={past}
+                          aria-label={dayName.format(date)}
+                          aria-selected={edge ? true : undefined}
+                          onClick={() => onPick(date)}
+                          className={cx(
+                            "grid aspect-square cursor-pointer place-items-center rounded-edge border-0 bg-transparent text-[0.85rem] tabular-nums",
+                            "hover:not-disabled:bg-surface-2 disabled:cursor-not-allowed disabled:text-muted/55",
+                            inRange && "bg-accent/20",
+                            edge && "bg-accent font-semibold text-on-accent",
+                          )}
+                        >
+                          {date.getDate()}
+                        </button>
+                      );
+                    })}
+                  </div>
                 ))}
-              </div>
-              <div role="grid" className="grid grid-cols-7">
-                {Array.from({ length: lead }, (_, i) => <span key={`p${i}`} />)}
-                {Array.from({ length: total }, (_, n) => {
-                  const date = new Date(month.getFullYear(), month.getMonth(), n + 1);
-                  const past = date < today;
-                  const edge = (from && +date === +from) || (to && +date === +to);
-                  const inRange = from && to && date > from && date < to;
-                  return (
-                    <button
-                      key={n} type="button" role="gridcell"
-                      data-d={iso(date)} disabled={past}
-                      aria-label={dayName.format(date)}
-                      aria-selected={edge ? true : undefined}
-                      onClick={() => onPick(date)}
-                      className={cx(
-                        "grid aspect-square cursor-pointer place-items-center rounded-edge border-0 bg-transparent text-[0.85rem] tabular-nums",
-                        "hover:not-disabled:bg-surface-2 disabled:cursor-not-allowed disabled:text-muted/55",
-                        inRange && "bg-accent/20",
-                        edge && "bg-accent font-semibold text-on-accent",
-                      )}
-                    >
-                      {n + 1}
-                    </button>
-                  );
-                })}
               </div>
             </div>
           );

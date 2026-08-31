@@ -31,11 +31,16 @@ export const ABOUT_PHOTOS: Photo[] = [
   { src: outdoor, altKey: "alt.outdoor" },
 ];
 
-export const FACTS: { value: string; key: Key }[] = [
-  { value: "12", key: "about.f1" },
-  { value: "1700s", key: "about.f2" },
-  { value: "3 km", key: "about.f3" },
-  { value: "0 €", key: "about.f4" },
+/**
+ * Both halves are translation keys. The value is not locale-neutral: "1700s"
+ * has to become "18. st." in Croatian and "1700er" in German, the same way the
+ * label beside it does.
+ */
+export const FACTS: { valueKey: Key; key: Key }[] = [
+  { valueKey: "about.f1v", key: "about.f1" },
+  { valueKey: "about.f2v", key: "about.f2" },
+  { valueKey: "about.f3v", key: "about.f3" },
+  { valueKey: "about.f4v", key: "about.f4" },
 ];
 
 export type RoomId = "double" | "twin";

@@ -7,6 +7,11 @@ import { cx } from "@/lib/ui";
  * Fades a block in as it enters the viewport. Uses IntersectionObserver rather
  * than a scroll listener, and starts visible when the visitor asked for reduced
  * motion so nothing is ever hidden behind an animation that will not run.
+ *
+ * The hidden state lives in CSS, behind `@media (scripting: enabled)`, rather
+ * than in a class applied here, so the server-rendered markup is visible on its
+ * own. A visitor without JavaScript, or one whose hydration fails, reads the
+ * page instead of a blank column.
  */
 export function Reveal({
   children,
@@ -41,14 +46,7 @@ export function Reveal({
   }, []);
 
   return (
-    <Tag
-      ref={ref as never}
-      className={cx(
-        "transition-[opacity,transform] duration-700 ease-(--ease-out-soft) motion-reduce:transition-none",
-        shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
-        className,
-      )}
-    >
+    <Tag ref={ref as never} data-shown={shown ? "true" : "false"} className={cx("reveal", className)}>
       {children}
     </Tag>
   );

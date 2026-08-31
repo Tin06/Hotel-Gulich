@@ -213,6 +213,9 @@
   animation: fade-up 0.9s var(--ease-out-soft) 0.5s both;
 }
 
+/* Driven by the document scroller, not by `view()`: the image sits inside two
+   overflow-hidden ancestors, and a view() timeline would resolve its scrollport
+   to one of those boxes, which never scrolls. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .hero-pan {
@@ -230,5 +233,34 @@
     animation: none;
     transform: none;
     opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Reveal on scroll. The hidden state is gated on `scripting: enabled`, so a
+   visitor without JavaScript — or one whose hydration fails — gets the content
+   rather than a blank page. Doing it in CSS rather than with a class set by an
+   inline script keeps the server markup and the hydrated tree identical, and a
+   browser too old for the media feature simply skips the fade and shows the
+   content, which is the right way to fail. `data-shown` comes from Reveal.tsx.
+--------------------------------------------------------------------------- */
+.reveal {
+  transition:
+    opacity 700ms var(--ease-out-soft),
+    transform 700ms var(--ease-out-soft);
+}
+@media (scripting: enabled) {
+  .reveal[data-shown="false"] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+  }
+  .reveal[data-shown="false"] {
+    opacity: 1;
+    transform: none;
   }
 }

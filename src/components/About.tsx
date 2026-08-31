@@ -73,7 +73,7 @@ export function About({ lang }: { lang: Lang }) {
           {FACTS.map((f) => (
             <div key={f.key} className="border-t border-line pt-[0.85rem]">
               <div className={cx("font-serif leading-[1.1] text-accent", "text-[1.75rem] monitor:text-[2rem]")}>
-                {f.value}
+                {t(f.valueKey)}
               </div>
               <div className="mt-[0.15rem] text-[0.86rem] text-muted">{t(f.key)}</div>
             </div>

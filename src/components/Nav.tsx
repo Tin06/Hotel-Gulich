@@ -23,10 +23,13 @@ const LINKS = [
   { href: "#contact", key: "contact" },
 ] as const;
 
+const FOCUSABLE = 'a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])';
+
 export function Nav({ lang, s }: { lang: Lang; s: NavStrings }) {
   const [overHero, setOverHero] = useState(true);
   const [menu, setMenu] = useState(false);
   const burger = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
 
   // the bar turns solid halfway up the hero, before the hero buttons would
   // scroll behind a transparent wordmark
@@ -45,11 +48,29 @@ export function Nav({ lang, s }: { lang: Lang; s: NavStrings }) {
     return () => { document.body.style.overflow = ""; };
   }, [menu]);
 
+  // Escape closes, and Tab cycles inside the sheet. Without the trap the sheet
+  // claims aria-modal="true" while the header, main and footer stay in the tab
+  // order, so a keyboard visitor tabs into controls hidden behind the overlay.
   useEffect(() => {
     if (!menu) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setMenu(false); burger.current?.focus(); return; }
+      if (e.key !== "Tab") return;
+      const root = sheet.current;
+      if (!root) return;
+      const focusable = [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+        (el) => el.offsetParent !== null || el === document.activeElement,
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (!root.contains(active)) { e.preventDefault(); first.focus(); return; }
+      if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [menu]);
 
   return (
@@ -112,11 +133,18 @@ export function Nav({ lang, s }: { lang: Lang; s: NavStrings }) {
 
       {menu && (
         <div
+          ref={sheet}
           id="nav-sheet"
           role="dialog"
           aria-modal="true"
           aria-label={s.menu}
-          className={cx(wrap, "fixed inset-0 z-60 flex flex-col bg-bg py-5 laptop:hidden")}
+          // overflow-y-auto: the sheet is taller than a phone in landscape, and
+          // body scrolling is locked while it is open, so without its own
+          // scroller the language switch and Book button are unreachable.
+          className={cx(
+            wrap,
+            "fixed inset-0 z-60 flex flex-col overflow-y-auto overscroll-contain bg-bg py-5 laptop:hidden",
+          )}
         >
           <div className="mb-8 flex h-16 items-center justify-between">
             <Lockup className="flex items-center gap-3" />

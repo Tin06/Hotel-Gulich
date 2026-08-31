@@ -30,7 +30,8 @@ export function House({ lang }: { lang: Lang }) {
               key={cell.titleKey}
               data-t="cell"
               className={cx(
-                "relative isolate overflow-hidden rounded-edge bg-surface",
+                // `group` is what makes the image's group-hover zoom below fire
+                "group relative isolate overflow-hidden rounded-edge bg-surface",
                 cell.area,
                 n === 0 && "tablet:col-span-2",
                 n === 4 && "tablet:col-span-2",

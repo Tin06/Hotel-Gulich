@@ -45,7 +45,22 @@ export function bookingUrl(s: BookingState): string {
 
 export function submitBooking(s: BookingState, adapter: Adapter = "deeplink") {
   if (adapter === "deeplink") {
-    window.open(bookingUrl(s), "_blank", "noopener");
+    const url = bookingUrl(s);
+    // `noopener` is deliberately NOT passed as a window feature: with it set,
+    // window.open returns null even when the tab opened fine, which would make
+    // the blocked-popup fallback below fire on every successful booking and
+    // navigate this tab away too. Clearing `opener` on the returned window has
+    // the same effect and leaves the return value meaningful.
+    const opened = window.open(url, "_blank");
+    if (opened) {
+      opened.opener = null;
+      return;
+    }
+    // Genuinely blocked — a popup blocker, or an in-app browser such as the
+    // Instagram or Facebook webview. Navigating this tab is a worse experience
+    // than a new one, but far better than the silent nothing the visitor would
+    // otherwise get after pressing Book.
+    window.location.href = url;
     return;
   }
   document

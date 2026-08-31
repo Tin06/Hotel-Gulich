@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useRef, useState } from "react";
+import { useRef } from "react";
 import { ArrowLeft, ArrowRight, ExpandIcon } from "./Mark";
 import { PhotoButton, useLightbox, type LightboxItem } from "./Lightbox";
 import type { RoomId } from "@/lib/content";
+import { useCarousel } from "@/lib/useCarousel";
 import { btn, carBtn, carBtnOnPhoto, cx, h2, lead, section, vh, wrap } from "@/lib/ui";
 
 export type RoomView = {
@@ -23,17 +24,7 @@ export type RoomsStrings = {
 
 export function Rooms({ rooms, s }: { rooms: RoomView[]; s: RoomsStrings }) {
   const track = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
-
-  const goRoom = useCallback((d: number) => {
-    const el = track.current;
-    if (!el) return;
-    const slides = Array.from(el.children) as HTMLElement[];
-    const next = Math.min(slides.length - 1, Math.max(0, index + d));
-    const base = el.getBoundingClientRect().left - el.scrollLeft;
-    el.scrollTo({ left: slides[next].getBoundingClientRect().left - base, behavior: "smooth" });
-    setIndex(next);
-  }, [index]);
+  const { index, go, onScroll } = useCarousel(track);
 
   return (
     <section id="rooms" aria-labelledby="rooms-h" className={section}>
@@ -49,10 +40,10 @@ export function Rooms({ rooms, s }: { rooms: RoomView[]; s: RoomsStrings }) {
                 <i key={n} className={cx("h-[2px] flex-1 rounded-edge transition-colors duration-300", n === index ? "bg-accent" : "bg-line")} />
               ))}
             </span>
-            <button type="button" onClick={() => goRoom(-1)} disabled={index <= 0} className={carBtn}>
+            <button type="button" onClick={() => go(-1)} disabled={index <= 0} className={carBtn}>
               <ArrowLeft className="size-4" /><span className={vh}>{s.prev}</span>
             </button>
-            <button type="button" onClick={() => goRoom(1)} disabled={index >= rooms.length - 1} className={carBtn}>
+            <button type="button" onClick={() => go(1)} disabled={index >= rooms.length - 1} className={carBtn}>
               <ArrowRight className="size-4" /><span className={vh}>{s.next}</span>
             </button>
           </div>
@@ -66,24 +57,16 @@ export function Rooms({ rooms, s }: { rooms: RoomView[]; s: RoomsStrings }) {
         <div
           ref={track}
           tabIndex={0}
+          // aria-roledescription is ignored on an element with no role, so the
+          // track needs an explicit one for the carousel wording to be announced
+          role="group"
           aria-roledescription="carousel"
           aria-label={s.heading}
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight") { e.preventDefault(); goRoom(1); }
-            if (e.key === "ArrowLeft") { e.preventDefault(); goRoom(-1); }
+            if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+            if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
           }}
-          onScroll={() => {
-            const el = track.current;
-            if (!el) return;
-            const slides = Array.from(el.children) as HTMLElement[];
-            const base = el.getBoundingClientRect().left - el.scrollLeft;
-            let best = 0, dist = Infinity;
-            slides.forEach((sl, i) => {
-              const d = Math.abs(sl.getBoundingClientRect().left - base - el.scrollLeft);
-              if (d < dist) { dist = d; best = i; }
-            });
-            setIndex(best);
-          }}
+          onScroll={onScroll}
           data-t="room-track"
           className="scrollbar-none mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth pb-2 focus-visible:outline-offset-6 laptop:gap-8"
         >
@@ -134,35 +117,14 @@ function RoomCard({ room, s }: { room: RoomView; s: RoomsStrings }) {
 /** The photo carousel inside a room card, plus the control that opens it large. */
 function Gallery({ items, s }: { items: LightboxItem[]; s: RoomsStrings }) {
   const track = useRef<HTMLDivElement>(null);
-  const [i, setI] = useState(0);
+  const { index, go, onScroll } = useCarousel(track);
   const { open } = useLightbox();
-
-  const go = (d: number) => {
-    const el = track.current;
-    if (!el) return;
-    const slides = Array.from(el.children) as HTMLElement[];
-    const next = Math.min(slides.length - 1, Math.max(0, i + d));
-    const base = el.getBoundingClientRect().left - el.scrollLeft;
-    el.scrollTo({ left: slides[next].getBoundingClientRect().left - base, behavior: "smooth" });
-    setI(next);
-  };
 
   return (
     <div className="relative isolate overflow-hidden rounded-edge bg-surface">
       <div
         ref={track}
-        onScroll={() => {
-          const el = track.current;
-          if (!el) return;
-          const slides = Array.from(el.children) as HTMLElement[];
-          const base = el.getBoundingClientRect().left - el.scrollLeft;
-          let best = 0, dist = Infinity;
-          slides.forEach((sl, n) => {
-            const d = Math.abs(sl.getBoundingClientRect().left - base - el.scrollLeft);
-            if (d < dist) { dist = d; best = n; }
-          });
-          setI(best);
-        }}
+        onScroll={onScroll}
         data-t="gal-track"
         className="scrollbar-none flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth"
       >
@@ -186,17 +148,17 @@ function Gallery({ items, s }: { items: LightboxItem[]; s: RoomsStrings }) {
       </div>
 
       <div className="pointer-events-none absolute inset-0 flex items-center justify-between p-3">
-        <button type="button" onClick={() => go(-1)} disabled={i <= 0} className={cx(carBtnOnPhoto, "pointer-events-auto")}>
+        <button type="button" onClick={() => go(-1)} disabled={index <= 0} className={cx(carBtnOnPhoto, "pointer-events-auto")}>
           <ArrowLeft className="size-4" /><span className={vh}>{s.photoPrev}</span>
         </button>
-        <button type="button" onClick={() => go(1)} disabled={i >= items.length - 1} className={cx(carBtnOnPhoto, "pointer-events-auto")}>
+        <button type="button" onClick={() => go(1)} disabled={index >= items.length - 1} className={cx(carBtnOnPhoto, "pointer-events-auto")}>
           <ArrowRight className="size-4" /><span className={vh}>{s.photoNext}</span>
         </button>
       </div>
 
       <button
         type="button"
-        onClick={() => open(items, i)}
+        onClick={() => open(items, index)}
         className={cx(carBtnOnPhoto, "absolute top-3 right-3 z-2")}
       >
         <ExpandIcon className="size-4" /><span className={vh}>{s.zoom}</span>
@@ -204,7 +166,7 @@ function Gallery({ items, s }: { items: LightboxItem[]; s: RoomsStrings }) {
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 bottom-4 flex gap-1">
         {items.map((_, n) => (
-          <i key={n} className={cx("h-[2px] flex-1 rounded-edge transition-colors duration-300", n === i ? "bg-[#F2F0E8]" : "bg-white/35")} />
+          <i key={n} className={cx("h-[2px] flex-1 rounded-edge transition-colors duration-300", n === index ? "bg-[#F2F0E8]" : "bg-white/35")} />
         ))}
       </div>
     </div>

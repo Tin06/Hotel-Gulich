@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { LANGS, OG_LOCALE, isLang, makeT, type Lang } from "@/lib/i18n";
+import { LANGS, OG_LOCALE, isLang, makeT } from "@/lib/i18n";
 import { PROPERTY } from "@/lib/content";
 import { LightboxProvider } from "@/components/Lightbox";
 import "../globals.css";
@@ -51,9 +51,18 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * The latin-ext files are preloaded alongside the latin ones because the
+ * property's own name carries a latin-ext codepoint: "Poreč" (U+010D) appears
+ * in the title and hero alt text of every language, not just Croatian. Leaving
+ * them to be discovered from the stylesheet costs a second round trip and a
+ * visible reflow in the h1.
+ */
 const FONTS = [
   "/fonts/eb-garamond-latin.woff2",
+  "/fonts/eb-garamond-latin-ext.woff2",
   "/fonts/archivo-latin.woff2",
+  "/fonts/archivo-latin-ext.woff2",
 ];
 
 export default async function RootLayout({
@@ -65,7 +74,7 @@ export default async function RootLayout({
 }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  const t = makeT(lang as Lang);
+  const t = makeT(lang);
 
   const jsonLd = {
     "@context": "https://schema.org",

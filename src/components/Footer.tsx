@@ -1,4 +1,5 @@
 import { Lockup } from "./Mark";
+import { Year } from "./Year";
 import { MAP_URL, PROPERTY } from "@/lib/content";
 import { makeT, type Lang } from "@/lib/i18n";
 import { cx, wrap } from "@/lib/ui";
@@ -53,7 +54,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className={cx(
           "mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-[0.78rem] text-muted",
         )}>
-          <span>&copy; {new Date().getFullYear()} {PROPERTY.name}</span>
+          <span>&copy; <Year build={new Date().getFullYear()} /> {PROPERTY.name}</span>
           <span>{t("foot.photos")}</span>
         </div>
       </div>
